@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Location {
+  id        String   @id @default(uuid())
+  name      String   // e.g., "Main Quad", "Dorm Hallway"
+  zone_type String   // "INDOOR", "OUTDOOR"
+  devices   Device[]
+}
+
+model Device {
+  id         String     @id @default(uuid())
+  location_id String
+  location   Location   @relation(fields: [location_id], references: [id])
+  ip_address String     // e.g., "http://192.168.1.5:5000/video_feed"
+  is_active  Boolean    @default(true)
+  incidents  Incident[]
+}
+
+model Incident {
+  id               String    @id @default(uuid())
+  device_id        String
+  device           Device    @relation(fields: [device_id], references: [id])
+  type             String    // "SAFETY" (fights/falls) or "ENVIRONMENTAL" (fire/waste)
+  severity         String    // "CRITICAL", "WARNING"
+  description      String    // e.g., "Fire detected in green zone"
+  estimated_impact String?   // e.g., "Prevented 100sqm ecosystem damage"
+  image_url        String?   // Optional: URL to a snapshot of the incident
+  status           String    @default("UNACKNOWLEDGED") // UNACKNOWLEDGED, INVESTIGATING, RESOLVED
+  created_at       DateTime  @default(now())
+  resolved_at      DateTime?
+}
