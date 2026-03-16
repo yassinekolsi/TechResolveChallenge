@@ -28,12 +28,10 @@ interface SidebarProps {
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "cameras", label: "Live Cameras", icon: Camera },
-  { id: "alerts", label: "Alerts", icon: AlertTriangle, showBadge: true },
-  { id: "incidents", label: "Incidents", icon: Activity },
+  { id: "incidents", label: "Incidents", icon: Activity, showBadge: true },
   { id: "risk-map", label: "Risk Map", icon: Map },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
   { id: "notifications", label: "Environmental", icon: Leaf },
-  { id: "settings", label: "Settings", icon: Settings },
 ];
 
 export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) {
@@ -43,13 +41,13 @@ export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) 
     <TooltipProvider delayDuration={0}>
       <aside
         className={cn(
-          "flex flex-col bg-sidebar border-r border-sidebar-border transition-all duration-300",
-          collapsed ? "w-16" : "w-64"
+          "flex flex-col h-full bg-sidebar border-r border-sidebar-border transition-all duration-300",
+          collapsed ? "w-[72px]" : "w-64"
         )}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 p-4 border-b border-sidebar-border">
-          <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10">
+        <div className="flex items-center gap-3 p-4 border-b border-sidebar-border min-h-[64px]">
+          <div className="flex bg-primary/10 rounded-lg p-2 shrink-0">
             <Shield className="w-6 h-6 text-primary" />
           </div>
           {!collapsed && (

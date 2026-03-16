@@ -104,23 +104,27 @@ export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
             >
               {/* Simulated camera feed */}
               <div className="absolute inset-0 bg-gradient-to-br from-secondary to-muted">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-muted-foreground/50 text-xs font-mono">
-                    {camera.status === "online" ? (
-                      <div className="text-center">
-                        <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-muted-foreground/10 flex items-center justify-center">
-                          <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
+                {camera.streamUrl && camera.status === "online" ? (
+                  <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-muted-foreground/50 text-xs font-mono">
+                      {camera.status === "online" ? (
+                        <div className="text-center">
+                          <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-muted-foreground/10 flex items-center justify-center">
+                            <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
+                          </div>
+                          LIVE
                         </div>
-                        LIVE
-                      </div>
-                    ) : (
-                      <div className="text-center">
-                        <WifiOff className="w-8 h-8 mx-auto mb-1 text-muted-foreground/30" />
-                        {camera.status.toUpperCase()}
-                      </div>
-                    )}
+                      ) : (
+                        <div className="text-center">
+                          <WifiOff className="w-8 h-8 mx-auto mb-1 text-muted-foreground/30" />
+                          {camera.status.toUpperCase()}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Camera overlay */}

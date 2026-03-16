@@ -52,7 +52,7 @@ export interface IncidentStats {
 }
 
 export const mockCameras: Camera[] = [
-  { id: "CAM-001", name: "Main Entrance", location: "Building A - Ground Floor", zone: "Entrances", status: "online", streamUrl: "/streams/cam-001", hasActiveAlert: true, lastAlert: new Date() },
+  { id: "CAM-001", name: "Main Entrance", location: "Building A - Ground Floor", zone: "Entrances", status: "online", streamUrl: "http://localhost:5000/video_feed", hasActiveAlert: true, lastAlert: new Date() },
   { id: "CAM-002", name: "Library Hall", location: "Library - 1st Floor", zone: "Academic", status: "online", streamUrl: "/streams/cam-002", hasActiveAlert: false },
   { id: "CAM-003", name: "Cafeteria", location: "Student Center", zone: "Common Areas", status: "online", streamUrl: "/streams/cam-003", hasActiveAlert: true, lastAlert: new Date(Date.now() - 300000) },
   { id: "CAM-004", name: "Parking Lot A", location: "North Campus", zone: "Parking", status: "online", streamUrl: "/streams/cam-004", hasActiveAlert: false },

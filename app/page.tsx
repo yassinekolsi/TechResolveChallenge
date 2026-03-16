@@ -11,7 +11,6 @@ import { ActivityChart } from "@/components/dashboard/activity-chart";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
 import { IncidentModal } from "@/components/dashboard/incident-modal";
 import { CamerasPage } from "@/components/dashboard/cameras-page";
-import { AlertsPage } from "@/components/dashboard/alerts-page";
 import { IncidentsPage } from "@/components/dashboard/incidents-page";
 import { AnalyticsPage } from "@/components/dashboard/analytics-page";
 import { SettingsPage } from "@/components/dashboard/settings-page";
@@ -20,19 +19,46 @@ import { useToast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
 import {
   mockCameras,
-  mockAlerts,
   mockZones,
   mockStats,
   type Alert,
   type Camera,
 } from "@/lib/mock-data";
+import { getLiveIncidents } from "@/app/actions/incidents";
 
 export default function DashboardPage() {
   const [activeView, setActiveView] = useState("dashboard");
-  const [alerts, setAlerts] = useState<Alert[]>(mockAlerts);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const { toast } = useToast();
+
+  // Fetch real incidents from Neon database
+  useEffect(() => {
+    const fetchIncidents = async () => {
+      const liveData = await getLiveIncidents();
+      
+      // Map DB schema to frontend Alert schema
+      const mappedAlerts: Alert[] = liveData.map((incident) => ({
+        id: incident.id,
+        type: incident.type as any, // "safety", "environmental" matches closely
+        severity: incident.severity?.toLowerCase() === "warning" ? "high" : "critical",
+        status: incident.status === "UNACKNOWLEDGED" ? "active" : "resolved",
+        timestamp: new Date(incident.createdAt).toISOString(),
+        location: incident.deviceId,
+        cameraId: incident.deviceId,
+        description: incident.description,
+        thumbnail: incident.imageUrl || "/incidents/fallback.jpg"
+      }));
+      setAlerts(mappedAlerts);
+    };
+
+    fetchIncidents();
+    
+    // Poll for new incidents every 5 seconds
+    const interval = setInterval(fetchIncidents, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const activeAlerts = alerts.filter((a) => a.status === "active");
   const cameraStatus = {
@@ -102,11 +128,6 @@ export default function DashboardPage() {
     switch (activeView) {
       case "cameras":
         return <CamerasPage onAlertClick={openAlertModal} />;
-      case "alerts":
-        return <AlertsPage onViewIncident={(alertId) => {
-          const alert = alerts.find(a => a.id === alertId);
-          if (alert) openAlertModal(alert);
-        }} />;
       case "incidents":
         return <IncidentsPage />;
       case "analytics":
