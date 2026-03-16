@@ -20,9 +20,10 @@ log = logging.getLogger("master_loop")
 # You can update these with the actual IP cameras Agent E configured.
 # We are assuming 3 streams exist, e.g., http://<IP>:5000/video_feed
 CAMERA_STREAMS = [
-    {"id": "camera-1-desk", "url": "http://127.0.0.1:5000/video_feed"},
-    {"id": "camera-2-door", "url": "http://127.0.0.1:5001/video_feed"},
-    {"id": "camera-3-hall", "url": "http://127.0.0.1:5002/video_feed"},
+    {"id": "camera-1-desk", "url": "http://127.0.0.1:5000/video_feed"}
+    # You can add more cameras below once they are connected on the network:
+    # {"id": "camera-2-door", "url": "http://<LAPTOP_B_IP>:5000/video_feed"},
+    # {"id": "camera-3-hall", "url": "http://<LAPTOP_C_IP>:5000/video_feed"},
 ]
 
 # Provide your YOLO weights from Agent D (must be valid .pt paths)
