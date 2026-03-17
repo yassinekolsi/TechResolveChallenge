@@ -9,3 +9,4 @@ flask
 imutils
 imageio
 imageio-ffmpeg
+huggingface_hub

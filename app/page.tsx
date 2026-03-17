@@ -40,7 +40,7 @@ function mapIncidentType(type: string): AlertType {
   if (t.includes("fight") || t.includes("altercation") || t.includes("violence")) return "altercation";
   if (t.includes("fire") || t.includes("smoke")) return "fire";
   if (t.includes("flood")) return "flooding";
-  if (t.includes("waste") || t.includes("dump")) return "waste_dumping";
+  if (t.includes("litter") || t.includes("trash") || t.includes("waste") || t.includes("dump")) return "waste_dumping";
   if (t.includes("crowd")) return "crowd_gathering";
   if (t.includes("unauthorized")) return "unauthorized_access";
   return "suspicious_behavior";

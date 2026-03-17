@@ -1,5 +1,257 @@
 [
   {
+    "id": "live-CAM-001-1773721038766",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 73.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:17:18Z"
+  },
+  {
+    "id": "live-CAM-001-1773719431377",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 72.5% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:50:31Z"
+  },
+  {
+    "id": "live-CAM-001-1773719424052",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 55.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:50:24Z"
+  },
+  {
+    "id": "live-CAM-001-1773719416078",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 66.4% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:50:16Z"
+  },
+  {
+    "id": "live-CAM-001-1773719401731",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 78.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:50:01Z"
+  },
+  {
+    "id": "live-CAM-001-1773719390640",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 64.0% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:50Z"
+  },
+  {
+    "id": "live-CAM-001-1773719389924",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 83.0% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:49Z"
+  },
+  {
+    "id": "live-CAM-001-1773719378147",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 87.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:38Z"
+  },
+  {
+    "id": "live-CAM-001-1773719366399",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 79.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:26Z"
+  },
+  {
+    "id": "live-CAM-001-1773719363420",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 74.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:23Z"
+  },
+  {
+    "id": "live-CAM-001-1773719356577",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 79.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:16Z"
+  },
+  {
+    "id": "live-CAM-001-1773719355117",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 72.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:15Z"
+  },
+  {
+    "id": "live-CAM-001-1773719349841",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 79.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:09Z"
+  },
+  {
+    "id": "live-CAM-001-1773719342953",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 84.0% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:02Z"
+  },
+  {
+    "id": "live-CAM-001-1773719342601",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 74.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:49:02Z"
+  },
+  {
+    "id": "live-CAM-001-1773719335026",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 81.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:55Z"
+  },
+  {
+    "id": "live-CAM-001-1773719330915",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 83.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:50Z"
+  },
+  {
+    "id": "live-CAM-001-1773719328524",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 86.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:48Z"
+  },
+  {
+    "id": "live-CAM-001-1773719319350",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Fire / Smoke detected with 79.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:39Z"
+  },
+  {
+    "id": "live-CAM-001-1773719318426",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 75.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:38Z"
+  },
+  {
+    "id": "live-CAM-001-1773719317330",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Person Fall Detected detected with 72.4% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:37Z"
+  },
+  {
+    "id": "live-CAM-001-1773719311674",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Fire / Smoke detected with 76.5% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:31Z"
+  },
+  {
+    "id": "live-CAM-001-1773719311637",
+    "device_id": "CAM-001",
+    "type": "ENVIRONMENTAL",
+    "severity": "WARNING",
+    "description": "Littering detected with 84.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:48:31Z"
+  },
+  {
+    "id": "live-CAM-001-1773717642866",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:20:42Z"
+  },
+  {
+    "id": "live-CAM-001-1773717576411",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:19:36Z"
+  },
+  {
+    "id": "live-CAM-001-1773717523413",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:18:43Z"
+  },
+  {
+    "id": "live-CAM-001-1773717431106",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 92.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:17:11Z"
+  },
+  {
+    "id": "live-CAM-001-1773717330310",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 92.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:15:30Z"
+  },
+  {
     "id": "live-CAM-001-1773717269305",
     "device_id": "CAM-001",
     "type": "SAFETY",
@@ -196,257 +448,5 @@
     "description": "Unauthorized Access detected with 89.5% confidence.",
     "status": "UNACKNOWLEDGED",
     "created_at": "2026-03-17T02:49:07Z"
-  },
-  {
-    "id": "live-CAM-001-1773715615648",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:46:55Z"
-  },
-  {
-    "id": "live-CAM-001-1773715537611",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.8% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:45:37Z"
-  },
-  {
-    "id": "live-CAM-001-1773715306325",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:41:46Z"
-  },
-  {
-    "id": "live-CAM-001-1773714877613",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 92.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:34:37Z"
-  },
-  {
-    "id": "live-CAM-001-1773714763827",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 86.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:32:43Z"
-  },
-  {
-    "id": "live-CAM-001-1773714697269",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:31:37Z"
-  },
-  {
-    "id": "live-CAM-001-1773714642325",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.8% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:30:42Z"
-  },
-  {
-    "id": "live-CAM-001-1773714516029",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.8% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:28:36Z"
-  },
-  {
-    "id": "live-CAM-001-1773714419092",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:26:59Z"
-  },
-  {
-    "id": "live-CAM-001-1773714356341",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:25:56Z"
-  },
-  {
-    "id": "live-CAM-001-1773714320078",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.3% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:25:20Z"
-  },
-  {
-    "id": "live-CAM-001-1773714247526",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:24:07Z"
-  },
-  {
-    "id": "live-CAM-001-1773714143612",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:22:23Z"
-  },
-  {
-    "id": "live-CAM-001-1773714070834",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 92.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:21:10Z"
-  },
-  {
-    "id": "live-CAM-001-1773714021588",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:20:21Z"
-  },
-  {
-    "id": "live-CAM-001-1773713917615",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:18:37Z"
-  },
-  {
-    "id": "live-CAM-001-1773713811893",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:16:51Z"
-  },
-  {
-    "id": "live-CAM-001-1773713782848",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:16:22Z"
-  },
-  {
-    "id": "live-CAM-001-1773713761072",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:16:01Z"
-  },
-  {
-    "id": "live-CAM-001-1773713714209",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:15:14Z"
-  },
-  {
-    "id": "live-CAM-001-1773713642977",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:14:02Z"
-  },
-  {
-    "id": "live-CAM-001-1773713586264",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:13:06Z"
-  },
-  {
-    "id": "live-CAM-001-1773713507735",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.0% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:11:47Z"
-  },
-  {
-    "id": "live-CAM-001-1773713360979",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:09:20Z"
-  },
-  {
-    "id": "live-CAM-001-1773713173622",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.9% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:06:13Z"
-  },
-  {
-    "id": "live-CAM-001-1773713130532",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:05:30Z"
-  },
-  {
-    "id": "live-CAM-001-1773713012454",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:03:32Z"
-  },
-  {
-    "id": "live-CAM-001-1773712944598",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:02:24Z"
   }
 ]
