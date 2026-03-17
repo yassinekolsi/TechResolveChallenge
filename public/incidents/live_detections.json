@@ -1,5 +1,95 @@
 [
   {
+    "id": "live-CAM-001-1773721651499",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 78.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:27:31Z"
+  },
+  {
+    "id": "live-CAM-001-1773721635816",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 78.4% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:27:15Z"
+  },
+  {
+    "id": "live-CAM-001-1773721632197",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 88.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:27:12Z"
+  },
+  {
+    "id": "live-CAM-001-1773721585408",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 86.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:26:25Z"
+  },
+  {
+    "id": "live-CAM-001-1773721544793",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 56.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:25:44Z"
+  },
+  {
+    "id": "live-CAM-001-1773721541141",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 54.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:25:41Z"
+  },
+  {
+    "id": "live-CAM-001-1773721515791",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 45.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:25:15Z"
+  },
+  {
+    "id": "live-CAM-001-1773721473829",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 57.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:24:33Z"
+  },
+  {
+    "id": "live-CAM-001-1773721448236",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 50.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:24:08Z"
+  },
+  {
+    "id": "live-CAM-001-1773721386814",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Fight / Violence detected with 51.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T04:23:06Z"
+  },
+  {
     "id": "live-CAM-001-1773721038766",
     "device_id": "CAM-001",
     "type": "SAFETY",
@@ -358,95 +448,5 @@
     "description": "Unauthorized Access detected with 90.0% confidence.",
     "status": "UNACKNOWLEDGED",
     "created_at": "2026-03-17T03:05:32Z"
-  },
-  {
-    "id": "live-CAM-001-1773716665161",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T03:04:25Z"
-  },
-  {
-    "id": "live-CAM-001-1773716607754",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T03:03:27Z"
-  },
-  {
-    "id": "live-CAM-001-1773716577810",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T03:02:57Z"
-  },
-  {
-    "id": "live-CAM-001-1773716495369",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T03:01:35Z"
-  },
-  {
-    "id": "live-CAM-001-1773716304547",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:58:24Z"
-  },
-  {
-    "id": "live-CAM-001-1773716189323",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 86.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:56:29Z"
-  },
-  {
-    "id": "live-CAM-001-1773716025876",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:53:45Z"
-  },
-  {
-    "id": "live-CAM-001-1773715901419",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 85.8% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:51:41Z"
-  },
-  {
-    "id": "live-CAM-001-1773715794219",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:49:54Z"
-  },
-  {
-    "id": "live-CAM-001-1773715747920",
-    "device_id": "CAM-001",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T02:49:07Z"
   }
 ]

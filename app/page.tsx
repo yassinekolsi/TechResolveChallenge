@@ -111,7 +111,7 @@ export default function DashboardPage() {
     };
 
     fetchIncidents();
-    const interval = setInterval(fetchIncidents, 5000);
+    const interval = setInterval(fetchIncidents, 2000);
     return () => clearInterval(interval);
   }, []);
 

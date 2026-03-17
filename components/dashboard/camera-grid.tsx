@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +30,27 @@ interface CameraGridProps {
   cameras: Camera[];
   alerts?: Alert[];
   onCameraSelect?: (camera: Camera) => void;
+}
+
+function MjpegImg({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  const [stamp, setStamp] = useState(() => Date.now());
+  const retryRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const reconnect = useCallback(() => {
+    if (retryRef.current) clearTimeout(retryRef.current);
+    retryRef.current = setTimeout(() => setStamp(Date.now()), 1500);
+  }, []);
+
+  useEffect(() => () => { if (retryRef.current) clearTimeout(retryRef.current); }, []);
+
+  return (
+    <img
+      src={`${src}?t=${stamp}`}
+      alt={alt}
+      className={className}
+      onError={reconnect}
+    />
+  );
 }
 
 export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridProps) {
@@ -141,7 +162,7 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
               {/* Simulated camera feed */}
               <div className="absolute inset-0 bg-gradient-to-br from-secondary to-muted">
                 {camera.streamUrl && camera.status === "online" ? (
-                  <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
+                  <MjpegImg src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4">
                     <WifiOff className="w-7 h-7 text-muted-foreground/25" />

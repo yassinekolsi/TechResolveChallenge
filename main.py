@@ -560,6 +560,7 @@ def _handle_sustained_alert(
             "fired": False,
             "conf_sum": best_conf,
             "conf_count": 1,
+            "conf_max": best_conf,
         }
         log.info(
             f"[{detector_key}] Tracking {trigger_info['name']} on {cam_id} "
@@ -571,6 +572,7 @@ def _handle_sustained_alert(
     tracker["conf_sum"] += best_conf
     tracker["conf_count"] += 1
     tracker["last_seen"] = now
+    tracker["conf_max"] = max(tracker.get("conf_max", best_conf), best_conf)
     elapsed = now - tracker["first_seen"]
 
     if elapsed < cfg["sustained_seconds"]:
@@ -582,6 +584,9 @@ def _handle_sustained_alert(
         return
 
     avg_conf = tracker["conf_sum"] / tracker["conf_count"]
+    max_conf = tracker.get("conf_max", avg_conf)
+    # Use max seen during the window — sustained detection already proves certainty
+    report_conf = max_conf
 
     if avg_conf < cfg["confidence_threshold"]:
         log.info(
@@ -598,14 +603,14 @@ def _handle_sustained_alert(
     )
     log.info(
         f"[{detector_key}] *** ALERT FIRED: {incident_name} on {cam_id} "
-        f"— avg {avg_conf*100:.1f}% over {elapsed:.1f}s ***"
+        f"— peak {report_conf*100:.1f}% (avg {avg_conf*100:.1f}%) over {elapsed:.1f}s ***"
     )
 
     # Snapshot everything before handing off to background thread
     frozen_frames = list(_clip_buffers.get(cam_id, []))
     frozen_frame = frame.copy()
     frozen_trigger = dict(trigger_info)
-    frozen_avg = avg_conf
+    frozen_avg = report_conf
     frozen_key = detector_key
 
     def _fire_alert_bg(

@@ -128,7 +128,7 @@ export function IncidentsPage({ initialIncidentId }: IncidentsPageProps = {}) {
       } catch { /* silent */ }
     };
     load();
-    const interval = setInterval(load, 10000);
+    const interval = setInterval(load, 3000);
     return () => clearInterval(interval);
   }, []);
 
