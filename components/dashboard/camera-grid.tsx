@@ -42,33 +42,29 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
     return alerts.find((alert) => alert.status === "active" && alert.cameraId === cameraId);
   };
 
-  // Poll the processed feed server for real-time detection confidence
-  const [liveConfidence, setLiveConfidence] = useState<Record<string, { name: string; confidence: number }>>({}); 
+  // Live confidence from Python backend — only show badge if >= 90%
+  const [liveHighConf, setLiveHighConf] = useState<Set<string>>(new Set());
   useEffect(() => {
     const poll = async () => {
       try {
-        const res = await fetch("http://localhost:5001/latest_detection");
-        if (res.ok) {
-          const data = await res.json();
-          const mapped: Record<string, { name: string; confidence: number }> = {};
-          for (const [camId, det] of Object.entries(data)) {
-            const d = det as { name?: string; confidence?: number };
-            if (d.name && d.confidence) {
-              mapped[camId] = { name: d.name, confidence: d.confidence };
-            }
-          }
-          setLiveConfidence(mapped); // exact snapshot — missing cameras = no badge
-        } else {
-          setLiveConfidence({}); // backend error — clear everything
-        }
+        const res = await fetch("/api/live-detections", { cache: "no-store" });
+        if (!res.ok) { setLiveHighConf(new Set()); return; }
+        const data = await res.json() as Record<string, { confidence: number }>;
+        const high = new Set(
+          Object.entries(data)
+            .filter(([, d]) => d.confidence >= 90)
+            .map(([camId]) => camId)
+        );
+        setLiveHighConf(high);
       } catch {
-        setLiveConfidence({}); // backend down — clear all badges
+        setLiveHighConf(new Set());
       }
     };
     poll();
-    const interval = setInterval(poll, 200);
+    const interval = setInterval(poll, 1000);
     return () => clearInterval(interval);
   }, []);
+
 
   const formatAlertType = (type: Alert["type"]) => {
     return type.replace(/_/g, " ").toUpperCase();
@@ -97,7 +93,7 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
   };
 
   return (
-    <Card className="bg-card border-border h-full">
+    <Card className="bg-card border-border">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-medium">Live Camera Feeds</CardTitle>
@@ -135,7 +131,7 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
               className={cn(
                 "relative group rounded-lg overflow-hidden bg-secondary aspect-video cursor-pointer transition-all",
                 selectedCamera === camera.id && "ring-2 ring-primary",
-                hasActiveAlert && "ring-2 ring-destructive animate-pulse-alert"
+                liveHighConf.has(camera.id) && "ring-2 ring-destructive animate-pulse-alert"
               )}
               onClick={() => {
                 setSelectedCamera(camera.id);
@@ -145,26 +141,21 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
               {/* Simulated camera feed */}
               <div className="absolute inset-0 bg-gradient-to-br from-secondary to-muted">
                 {camera.streamUrl && camera.status === "online" ? (
-                  <>
-                    <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
-                  </>
+                  <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-muted-foreground/50 text-xs font-mono">
-                      {camera.status === "online" ? (
-                        <div className="text-center">
-                          <div className="w-8 h-8 mx-auto mb-1 rounded-full bg-muted-foreground/10 flex items-center justify-center">
-                            <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
-                          </div>
-                          LIVE
-                        </div>
-                      ) : (
-                        <div className="text-center">
-                          <WifiOff className="w-8 h-8 mx-auto mb-1 text-muted-foreground/30" />
-                          {camera.status.toUpperCase()}
-                        </div>
-                      )}
-                    </div>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4">
+                    <WifiOff className="w-7 h-7 text-muted-foreground/25" />
+                    <p className="text-xs text-muted-foreground/60 font-medium text-center leading-tight">
+                      {camera.location}
+                    </p>
+                    <Badge variant="outline" className="text-xs text-muted-foreground/50 border-muted-foreground/20">
+                      {camera.zone}
+                    </Badge>
+                    {alerts.some((a) => a.cameraId === camera.id) && (
+                      <p className="text-xs text-warning font-medium">
+                        {alerts.filter((a) => a.cameraId === camera.id).length} incident{alerts.filter((a) => a.cameraId === camera.id).length !== 1 ? "s" : ""} logged
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -194,23 +185,12 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
                     {camera.name}
                   </span>
                 </div>
-                {(() => {
-                  // Live confidence directly from backend — same value OpenCV draws
-                  const liveDet = liveConfidence["camera-1-desk"];
-                  const liveConf = camera.id === "CAM-001" && liveDet ? liveDet.confidence : null;
-                  if (liveConf === null && !hasActiveAlert) return null;
-                  return (
-                    <div className="flex items-center gap-1">
-                      <Badge variant="destructive" className="h-5 text-xs animate-pulse">
-                        <AlertTriangle className="w-3 h-3 mr-1" />
-                        ALERT
-                      </Badge>
-                      <Badge variant="secondary" className="h-5 text-xs font-mono">
-                        {liveConf !== null ? `${liveConf.toFixed(1)}%` : `${activeAlert?.confidence.toFixed(1)}%`}
-                      </Badge>
-                    </div>
-                  );
-                })()}
+                {liveHighConf.has(camera.id) && (
+                  <Badge variant="destructive" className="h-5 text-xs animate-pulse">
+                    <AlertTriangle className="w-3 h-3 mr-1" />
+                    ALERT
+                  </Badge>
+                )}
               </div>
 
               {/* Camera ID */}

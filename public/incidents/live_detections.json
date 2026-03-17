@@ -1,452 +1,452 @@
 [
   {
-    "id": "live-camera-1-desk-1773711862579",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:44:22Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773711828684",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:43:48Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773711326836",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717269305",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.8% confidence.",
+    "description": "Unauthorized Access detected with 87.0% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:35:26Z"
+    "created_at": "2026-03-17T03:14:29Z"
   },
   {
-    "id": "live-camera-1-desk-1773710460462",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:21:00Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773710386532",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 92.0% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:19:46Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773710333066",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:18:53Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773710168204",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:16:08Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709641440",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 94.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:07:21Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709346224",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:26Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709345990",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717215666",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.8% confidence.",
+    "description": "Unauthorized Access detected with 86.7% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:25Z"
+    "created_at": "2026-03-17T03:13:35Z"
   },
   {
-    "id": "live-camera-1-desk-1773709345713",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717175669",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.6% confidence.",
+    "description": "Unauthorized Access detected with 84.7% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:25Z"
+    "created_at": "2026-03-17T03:12:55Z"
   },
   {
-    "id": "live-camera-1-desk-1773709345482",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717147547",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.8% confidence.",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 88.0% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:25Z"
+    "created_at": "2026-03-17T03:12:27Z"
   },
   {
-    "id": "live-camera-1-desk-1773709345264",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717109240",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.8% confidence.",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.5% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:25Z"
+    "created_at": "2026-03-17T03:11:49Z"
   },
   {
-    "id": "live-camera-1-desk-1773709345023",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:25Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709344796",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:24Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709344567",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:24Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709344302",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:24Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709344069",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:24Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709343820",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:23Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709343357",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773717044858",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "CRITICAL",
     "description": "Unauthorized Access detected with 91.9% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:23Z"
+    "created_at": "2026-03-17T03:10:44Z"
   },
   {
-    "id": "live-camera-1-desk-1773709343095",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716999628",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.8% confidence.",
+    "description": "Unauthorized Access detected with 90.4% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:23Z"
+    "created_at": "2026-03-17T03:09:59Z"
   },
   {
-    "id": "live-camera-1-desk-1773709342847",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716938499",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.6% confidence.",
+    "description": "Unauthorized Access detected with 85.1% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:22Z"
+    "created_at": "2026-03-17T03:08:58Z"
   },
   {
-    "id": "live-camera-1-desk-1773709342605",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716913237",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 88.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:08:33Z"
+  },
+  {
+    "id": "live-CAM-001-1773716833150",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:07:13Z"
+  },
+  {
+    "id": "live-CAM-001-1773716749459",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:05:49Z"
+  },
+  {
+    "id": "live-CAM-001-1773716732342",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.0% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:05:32Z"
+  },
+  {
+    "id": "live-CAM-001-1773716665161",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T03:04:25Z"
+  },
+  {
+    "id": "live-CAM-001-1773716607754",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
     "description": "Unauthorized Access detected with 89.7% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:22Z"
+    "created_at": "2026-03-17T03:03:27Z"
   },
   {
-    "id": "live-camera-1-desk-1773709342364",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716577810",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.1% confidence.",
+    "description": "Unauthorized Access detected with 88.5% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:22Z"
+    "created_at": "2026-03-17T03:02:57Z"
   },
   {
-    "id": "live-camera-1-desk-1773709342127",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:22Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709341857",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:21Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709341587",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.1% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:21Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709341377",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:21Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709341118",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.5% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:21Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709340898",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:20Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709340661",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:20Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709340440",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716495369",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "CRITICAL",
     "description": "Unauthorized Access detected with 91.4% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:20Z"
+    "created_at": "2026-03-17T03:01:35Z"
   },
   {
-    "id": "live-camera-1-desk-1773709340219",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773716304547",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.2% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:58:24Z"
+  },
+  {
+    "id": "live-CAM-001-1773716189323",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 86.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:56:29Z"
+  },
+  {
+    "id": "live-CAM-001-1773716025876",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.3% confidence.",
+    "description": "Unauthorized Access detected with 91.2% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:20Z"
+    "created_at": "2026-03-17T02:53:45Z"
   },
   {
-    "id": "live-camera-1-desk-1773709340002",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715901419",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.6% confidence.",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 85.8% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:20Z"
+    "created_at": "2026-03-17T02:51:41Z"
   },
   {
-    "id": "live-camera-1-desk-1773709339037",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715794219",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.3% confidence.",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 87.2% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:19Z"
+    "created_at": "2026-03-17T02:49:54Z"
   },
   {
-    "id": "live-camera-1-desk-1773709338766",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715747920",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
     "description": "Unauthorized Access detected with 89.5% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:18Z"
+    "created_at": "2026-03-17T02:49:07Z"
   },
   {
-    "id": "live-camera-1-desk-1773709338515",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715615648",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.5% confidence.",
+    "description": "Unauthorized Access detected with 89.9% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:18Z"
+    "created_at": "2026-03-17T02:46:55Z"
   },
   {
-    "id": "live-camera-1-desk-1773709338281",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:18Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709338043",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 91.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:18Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709337831",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:17Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709337589",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:17Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709337382",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.6% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:17Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709337137",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.3% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:17Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709336907",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.4% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:16Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709336665",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "CRITICAL",
-    "description": "Unauthorized Access detected with 90.2% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:16Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709336422",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715537611",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
     "description": "Unauthorized Access detected with 87.8% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:16Z"
+    "created_at": "2026-03-17T02:45:37Z"
   },
   {
-    "id": "live-camera-1-desk-1773709336188",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773715306325",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.1% confidence.",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.6% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:16Z"
+    "created_at": "2026-03-17T02:41:46Z"
   },
   {
-    "id": "live-camera-1-desk-1773709335950",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773714877613",
+    "device_id": "CAM-001",
     "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.9% confidence.",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 92.9% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:15Z"
+    "created_at": "2026-03-17T02:34:37Z"
   },
   {
-    "id": "live-camera-1-desk-1773709335726",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773714763827",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.1% confidence.",
+    "description": "Unauthorized Access detected with 86.1% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:15Z"
+    "created_at": "2026-03-17T02:32:43Z"
   },
   {
-    "id": "live-camera-1-desk-1773709335486",
-    "device_id": "camera-1-desk",
+    "id": "live-CAM-001-1773714697269",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:31:37Z"
+  },
+  {
+    "id": "live-CAM-001-1773714642325",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:30:42Z"
+  },
+  {
+    "id": "live-CAM-001-1773714516029",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.8% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:28:36Z"
+  },
+  {
+    "id": "live-CAM-001-1773714419092",
+    "device_id": "CAM-001",
     "type": "SAFETY",
     "severity": "WARNING",
-    "description": "Unauthorized Access detected with 88.1% confidence.",
+    "description": "Unauthorized Access detected with 89.5% confidence.",
     "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:15Z"
+    "created_at": "2026-03-17T02:26:59Z"
+  },
+  {
+    "id": "live-CAM-001-1773714356341",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 88.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:25:56Z"
+  },
+  {
+    "id": "live-CAM-001-1773714320078",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.3% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:25:20Z"
+  },
+  {
+    "id": "live-CAM-001-1773714247526",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:24:07Z"
+  },
+  {
+    "id": "live-CAM-001-1773714143612",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:22:23Z"
+  },
+  {
+    "id": "live-CAM-001-1773714070834",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 92.4% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:21:10Z"
+  },
+  {
+    "id": "live-CAM-001-1773714021588",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:20:21Z"
+  },
+  {
+    "id": "live-CAM-001-1773713917615",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:18:37Z"
+  },
+  {
+    "id": "live-CAM-001-1773713811893",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:16:51Z"
+  },
+  {
+    "id": "live-CAM-001-1773713782848",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 87.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:16:22Z"
+  },
+  {
+    "id": "live-CAM-001-1773713761072",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 87.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:16:01Z"
+  },
+  {
+    "id": "live-CAM-001-1773713714209",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.4% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:15:14Z"
+  },
+  {
+    "id": "live-CAM-001-1773713642977",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:14:02Z"
+  },
+  {
+    "id": "live-CAM-001-1773713586264",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 87.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:13:06Z"
+  },
+  {
+    "id": "live-CAM-001-1773713507735",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 88.0% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:11:47Z"
+  },
+  {
+    "id": "live-CAM-001-1773713360979",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:09:20Z"
+  },
+  {
+    "id": "live-CAM-001-1773713173622",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 87.9% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:06:13Z"
+  },
+  {
+    "id": "live-CAM-001-1773713130532",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.6% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:05:30Z"
+  },
+  {
+    "id": "live-CAM-001-1773713012454",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "WARNING",
+    "description": "Unauthorized Access detected with 89.5% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:03:32Z"
+  },
+  {
+    "id": "live-CAM-001-1773712944598",
+    "device_id": "CAM-001",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 91.7% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T02:02:24Z"
   }
 ]

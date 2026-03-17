@@ -36,9 +36,9 @@ export function StatsCards({ stats, cameraCount }: StatsCardsProps) {
       bgColor: "bg-yellow-500/10",
     },
     {
-      label: "Resolved",
+      label: "Actioned",
       value: stats.resolved,
-      subtext: "Last 24 hours",
+      subtext: "Confirmed or dismissed",
       icon: CheckCircle,
       iconColor: "text-primary",
       bgColor: "bg-primary/10",

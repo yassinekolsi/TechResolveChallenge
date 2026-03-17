@@ -14,8 +14,6 @@ import requests
 # Import Agent D's privacy filter
 from privacy_filter import apply_privacy_blur
 
-# Import Agent C's database writer
-from db_client import insert_incident
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("master_loop")
@@ -26,10 +24,9 @@ log = logging.getLogger("master_loop")
 # You can update these with the actual IP cameras Agent E configured.
 # We are assuming 3 streams exist, e.g., http://<IP>:5000/video_feed
 CAMERA_STREAMS = [
-    {"id": "camera-1-desk", "url": "http://127.0.0.1:5000/video_feed"}
-    # You can add more cameras below once they are connected on the network:
-    # {"id": "camera-2-door", "url": "http://<LAPTOP_B_IP>:5000/video_feed"},
-    # {"id": "camera-3-hall", "url": "http://<LAPTOP_C_IP>:5000/video_feed"},
+    {"id": "CAM-001", "label": "Main Entrance", "url": "http://127.0.0.1:5000/video_feed"},
+    # Add more cameras as they come online:
+    # {"id": "CAM-002", "label": "Library Hall", "url": "http://<IP>:5000/video_feed"},
 ]
 
 # Provide your YOLO weights from Agent D (must be valid .pt paths)
@@ -231,22 +228,36 @@ def _should_emit_frontend(cam_id: str, incident_type: str) -> bool:
     return True
 
 
-def _notify_frontend_alert(cam_id: str, target: dict, conf: float, description: str) -> None:
+def _notify_frontend_alert(
+    cam_id: str,
+    cam_label: str,
+    target: dict,
+    conf: float,
+    description: str,
+    image_url: str | None = None,
+    video_url: str | None = None,
+) -> None:
     payload = {
         "type": target["type"],
         "severity": target["severity"],
-        "deviceId": cam_id,
-        "location": cam_id,
+        "camera_id": cam_id,
+        "camera_label": cam_label,
         "confidence": conf,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "description": description,
     }
+    if image_url:
+        payload["image_url"] = image_url
+    if video_url:
+        payload["video_url"] = video_url
     try:
         resp = requests.post(ALERT_API_URL, json=payload, timeout=4)
         if resp.status_code >= 400:
-            log.warning("Frontend alert API failed (%s): %s", resp.status_code, resp.text[:200])
+            log.warning("Alert API failed (%s): %s", resp.status_code, resp.text[:200])
+        else:
+            log.info("Alert sent to API for %s (%s)", cam_label, target["type"])
     except Exception as e:
-        log.warning("Frontend alert API request failed: %s", e)
+        log.warning("Alert API request failed: %s", e)
 
 
 def _annotate_frame(frame, results, cam_id: str):
@@ -438,49 +449,61 @@ def process_detections(results, frame, cam_id: str):
                 frozen_frame = frame.copy()
                 frozen_target = dict(best_target)
                 frozen_avg = avg_conf
+                # Resolve camera label from CAMERA_STREAMS config
+                cam_label = next(
+                    (c.get("label", cam_id) for c in CAMERA_STREAMS if c["id"] == cam_id),
+                    cam_id,
+                )
 
-                def _fire_alert_bg():
-                    """Background thread: encode video, save snapshot, insert DB."""
+                def _fire_alert_bg(
+                    _cam_id=cam_id,
+                    _cam_label=cam_label,
+                    _frames=frozen_frames,
+                    _frame=frozen_frame,
+                    _target=frozen_target,
+                    _avg=frozen_avg,
+                    _name=incident_name,
+                ):
+                    """Background thread: encode video, save snapshot, post to /api/alerts."""
                     try:
-                        # 1. Save video clip (the expensive part)
+                        # 1. Save video clip
                         clip_filename = _save_video_clip_from_frames(
-                            frozen_frames, cam_id, f"_{incident_name.replace(' ', '_')}"
+                            _frames, _cam_id, f"_{_name.replace(' ', '_')}"
                         )
-                        clip_url = f"http://localhost:{PROCESSED_FEED_PORT}/clips/{clip_filename}" if clip_filename else None
+                        # Clips are in public/incidents/ so Next.js serves them directly
+                        clip_url = (
+                            f"/incidents/{clip_filename}"
+                            if clip_filename else None
+                        )
 
-                        _record_live_detection(cam_id, frozen_target["type"], incident_name, frozen_avg)
+                        _record_live_detection(_cam_id, _target["type"], _name, _avg)
 
                         # 2. Apply Privacy Filter
-                        safe_frame = apply_privacy_blur(frozen_frame)
+                        safe_frame = apply_privacy_blur(_frame)
 
                         # 3. Save blurred snapshot
                         ts = int(time.time())
-                        snap_name = f"incident_{cam_id}_{ts}.jpg"
+                        snap_name = f"incident_{_cam_id}_{ts}.jpg"
                         snap_path = os.path.join(INCIDENTS_DIR, snap_name)
                         cv2.imwrite(snap_path, safe_frame)
+                        # Local URL accessible to browser via Next.js public folder
+                        snap_url = f"/incidents/{snap_name}"
 
-                        # 4. Insert to database
-                        desc = f"{incident_name} detected with {frozen_avg*100:.1f}% confidence."
-                        if clip_url:
-                            desc += f" Video: {clip_url}"
-                        insert_incident(
-                            device_id=cam_id,
-                            incident_type=frozen_target["type"],
-                            severity=frozen_target["severity"],
-                            description=desc,
-                            image_path=snap_path,
-                            estimated_impact="Requires immediate review.",
-                        )
+                        # 4. Build description
+                        desc = f"{_name} detected with {_avg*100:.1f}% confidence."
 
-                        # 5. Notify frontend
-                        if _should_emit_frontend(cam_id, frozen_target["type"]):
+                        # 5. POST to /api/alerts → writes to SQLite
+                        if _should_emit_frontend(_cam_id, _target["type"]):
                             _notify_frontend_alert(
-                                cam_id=cam_id,
-                                target=frozen_target,
-                                conf=frozen_avg,
+                                cam_id=_cam_id,
+                                cam_label=_cam_label,
+                                target=_target,
+                                conf=_avg,
                                 description=desc,
+                                image_url=snap_url,
+                                video_url=clip_url,
                             )
-                        log.info(f"Background alert processing complete for {incident_name} on {cam_id}")
+                        log.info(f"Alert processing complete for {_name} on {_cam_label}")
                     except Exception as e:
                         log.error(f"Background alert processing failed: {e}")
 

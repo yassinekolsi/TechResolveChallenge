@@ -1,41 +1,48 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { MapPin, AlertTriangle, Camera } from "lucide-react";
 import type { Zone } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
-interface RiskMapProps {
-  zones: Zone[];
+function getRiskStyles(level: Zone["riskLevel"]) {
+  switch (level) {
+    case "high":
+      return {
+        bg: "bg-destructive/20",
+        border: "border-destructive/50",
+        dot: "bg-destructive",
+      };
+    case "medium":
+      return {
+        bg: "bg-yellow-500/20",
+        border: "border-yellow-500/50",
+        dot: "bg-yellow-500",
+      };
+    case "low":
+      return {
+        bg: "bg-primary/20",
+        border: "border-primary/50",
+        dot: "bg-primary",
+      };
+  }
 }
 
-export function RiskMap({ zones }: RiskMapProps) {
-  const getRiskStyles = (level: Zone["riskLevel"]) => {
-    switch (level) {
-      case "high":
-        return {
-          bg: "bg-destructive/20",
-          border: "border-destructive/50",
-          badge: "bg-destructive text-destructive-foreground",
-          dot: "bg-destructive",
-        };
-      case "medium":
-        return {
-          bg: "bg-yellow-500/20",
-          border: "border-yellow-500/50",
-          badge: "bg-yellow-500 text-yellow-950",
-          dot: "bg-yellow-500",
-        };
-      case "low":
-        return {
-          bg: "bg-primary/20",
-          border: "border-primary/50",
-          badge: "bg-primary/20 text-primary",
-          dot: "bg-primary",
-        };
-    }
-  };
+export function RiskMap() {
+  const [zones, setZones] = useState<Zone[]>([]);
+
+  useEffect(() => {
+    const fetch_ = () =>
+      fetch("/api/risk-map")
+        .then((r) => r.json())
+        .then(setZones)
+        .catch(() => {});
+
+    fetch_();
+    const id = setInterval(fetch_, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <Card className="bg-card border-border">
@@ -62,9 +69,7 @@ export function RiskMap({ zones }: RiskMapProps) {
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        {/* Simplified campus map visualization */}
         <div className="relative bg-secondary rounded-lg p-4 min-h-[200px]">
-          {/* Grid layout representing campus */}
           <div className="grid grid-cols-3 gap-2">
             {zones.map((zone) => {
               const styles = getRiskStyles(zone.riskLevel);
@@ -81,7 +86,7 @@ export function RiskMap({ zones }: RiskMapProps) {
                     <h4 className="text-xs font-medium text-foreground truncate">
                       {zone.name}
                     </h4>
-                    <span className={cn("w-2 h-2 rounded-full", styles.dot)} />
+                    <span className={cn("w-2 h-2 rounded-full shrink-0", styles.dot)} />
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
@@ -99,11 +104,9 @@ export function RiskMap({ zones }: RiskMapProps) {
               );
             })}
           </div>
-
-          {/* Legend */}
           <div className="mt-4 pt-3 border-t border-border">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>Risk assessment based on 24h incident history</span>
+              <span>Risk based on 24h incident history</span>
               <span className="text-primary font-mono">
                 {zones.reduce((acc, z) => acc + z.cameraCount, 0)} total cameras
               </span>

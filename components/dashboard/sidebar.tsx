@@ -5,12 +5,9 @@ import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   Camera,
-  AlertTriangle,
   Map,
   BarChart3,
-  Settings,
   Leaf,
-  Shield,
   ChevronLeft,
   ChevronRight,
   Activity,
@@ -47,15 +44,26 @@ export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) 
       >
         {/* Header */}
         <div className="flex items-center gap-3 p-4 border-b border-sidebar-border min-h-[64px]">
-          <div className="flex bg-primary/10 rounded-lg p-2 shrink-0">
-            <Shield className="w-6 h-6 text-primary" />
+          {/* EyeQ Logo Mark */}
+          <div className="shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Camera-eye circle */}
+              <circle cx="18" cy="18" r="16" stroke="currentColor" strokeWidth="2.5" className="text-primary" fill="none"/>
+              {/* Horizontal scan lines */}
+              <path d="M4 14 Q18 10 32 14" stroke="currentColor" strokeWidth="1.5" className="text-primary" fill="none" strokeLinecap="round"/>
+              <path d="M4 22 Q18 26 32 22" stroke="currentColor" strokeWidth="1.5" className="text-primary" fill="none" strokeLinecap="round"/>
+              {/* Pupil */}
+              <circle cx="18" cy="18" r="4" fill="currentColor" className="text-primary"/>
+              {/* Q tail */}
+              <line x1="29" y1="27" x2="34" y2="33" stroke="currentColor" strokeWidth="2.5" className="text-primary" strokeLinecap="round"/>
+            </svg>
           </div>
           {!collapsed && (
             <div className="flex-1 min-w-0">
-              <h1 className="text-sm font-semibold text-sidebar-foreground truncate">
-                CampusGuard AI
+              <h1 className="text-base font-bold text-sidebar-foreground tracking-tight">
+                EyeQ
               </h1>
-              <p className="text-xs text-muted-foreground">Security System</p>
+              <p className="text-[10px] text-muted-foreground tracking-widest uppercase">Shaping Conscience</p>
             </div>
           )}
         </div>
@@ -142,7 +150,7 @@ export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) 
             <div className="flex items-center gap-2 text-xs">
               <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
               <span className="text-muted-foreground">System Active</span>
-              <span className="ml-auto text-primary font-mono">12 cams</span>
+              <span className="ml-auto text-primary font-mono">1 live</span>
             </div>
           ) : (
             <Tooltip>
@@ -151,7 +159,7 @@ export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) 
                   <span className="w-3 h-3 bg-primary rounded-full animate-pulse" />
                 </div>
               </TooltipTrigger>
-              <TooltipContent side="right">System Active - 12 cameras</TooltipContent>
+              <TooltipContent side="right">System Active — 1 live camera</TooltipContent>
             </Tooltip>
           )}
         </div>

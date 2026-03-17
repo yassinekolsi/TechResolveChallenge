@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getLiveIncidents, updateIncidentStatus, purgeAllIncidents } from "@/lib/incidents";
+import { getLiveIncidents, getAllIncidents, updateIncidentStatus, purgeAllIncidents } from "@/lib/incidents";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const incidents = await getLiveIncidents();
+    const all = req.nextUrl.searchParams.get("all") === "true";
+    const incidents = all ? await getAllIncidents() : await getLiveIncidents();
     return NextResponse.json(incidents, { status: 200 });
   } catch (error) {
     console.error("[API/incidents] GET failed:", error);

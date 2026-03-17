@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,68 +29,31 @@ import {
   Settings,
   Download,
 } from "lucide-react";
-import { mockCameras, Camera as CameraType, Alert, type AlertType } from "@/lib/mock-data";
+import { CAMERAS, type CameraConfig } from "@/lib/cameras";
+import { type Alert } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Slider } from "@/components/ui/slider";
 
 interface CamerasPageProps {
   onAlertClick?: (alert: Alert) => void;
+  alerts?: Alert[];
 }
 
 type GridLayout = "1x1" | "2x2" | "3x3";
 
-function parseConfidence(description: string): number {
-  const match = description.match(/(\d+(?:\.\d+)?)%\s*confidence/i);
-  return match ? Number.parseFloat(match[1]) : 0;
-}
 
-function mapIncidentType(type: string): AlertType {
-  const normalized = type.toUpperCase();
-  if (normalized === "ENVIRONMENTAL") return "fire";
-  return "unauthorized_access";
-}
-
-export function CamerasPage({ onAlertClick }: CamerasPageProps) {
+export function CamerasPage({ onAlertClick, alerts = [] }: CamerasPageProps) {
   const [gridLayout, setGridLayout] = useState<GridLayout>("2x2");
-  const [selectedCamera, setSelectedCamera] = useState<CameraType | null>(null);
+  const [selectedCamera, setSelectedCamera] = useState<CameraConfig | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [zoneFilter, setZoneFilter] = useState<string>("all");
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const [showAIOverlay, setShowAIOverlay] = useState(true);
-  const [liveAlerts, setLiveAlerts] = useState<Alert[]>([]);
 
-  // Fetch real alerts from database
-  useEffect(() => {
-    const fetchAlerts = async () => {
-      try {
-        const res = await fetch("/api/incidents", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const mapped: Alert[] = (data as Array<Record<string, unknown>>).map((inc: Record<string, unknown>) => ({
-          id: inc.id as string,
-          type: mapIncidentType(inc.type as string),
-          severity: (inc.severity as string)?.toLowerCase() === "warning" ? "warning" as const : "critical" as const,
-          status: inc.status === "UNACKNOWLEDGED" ? "active" as const : "resolved" as const,
-          timestamp: new Date(inc.created_at as string),
-          location: (inc.device_label as string) ?? (inc.device_id as string),
-          cameraId: inc.device_id as string,
-          cameraName: (inc.device_label as string) ?? (inc.device_id as string),
-          description: inc.description as string,
-          confidence: parseConfidence(inc.description as string),
-          imageUrl: (inc.image_url as string) || "/incidents/fallback.jpg",
-        }));
-        setLiveAlerts(mapped);
-      } catch { /* ignore */ }
-    };
-    fetchAlerts();
-    const interval = setInterval(fetchAlerts, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const filteredCameras = mockCameras.filter((camera) => {
+  const filteredCameras = CAMERAS.filter((camera) => {
     const matchesSearch = camera.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       camera.location.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === "all" || camera.status === statusFilter;
@@ -98,7 +61,7 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
     return matchesSearch && matchesStatus && matchesZone;
   });
 
-  const zones = [...new Set(mockCameras.map((c) => c.zone))];
+  const zones = [...new Set(CAMERAS.map((c) => c.zone))];
 
   const gridCols = {
     "1x1": "grid-cols-1",
@@ -106,7 +69,7 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
     "3x3": "grid-cols-3",
   };
 
-  const getStatusIcon = (status: CameraType["status"]) => {
+  const getStatusIcon = (status: CameraConfig["status"]) => {
     switch (status) {
       case "online":
         return <CheckCircle2 className="w-3 h-3 text-primary" />;
@@ -118,7 +81,7 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
   };
 
   const getCameraAlert = (cameraId: string) => {
-    return liveAlerts.find((a) => a.cameraId === cameraId && a.status === "active");
+    return alerts.find((a) => a.cameraId === cameraId && a.status === "active");
   };
 
   return (
@@ -205,19 +168,19 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
       <div className="flex gap-4">
         <Badge variant="outline" className="gap-2">
           <CheckCircle2 className="w-3 h-3 text-primary" />
-          {mockCameras.filter((c) => c.status === "online").length} Online
+          {CAMERAS.filter((c) => c.status === "online").length} Online
         </Badge>
         <Badge variant="outline" className="gap-2">
           <XCircle className="w-3 h-3 text-destructive" />
-          {mockCameras.filter((c) => c.status === "offline").length} Offline
+          {CAMERAS.filter((c) => c.status === "offline").length} Offline
         </Badge>
         <Badge variant="outline" className="gap-2">
           <Wrench className="w-3 h-3 text-warning" />
-          {mockCameras.filter((c) => c.status === "maintenance").length} Maintenance
+          {CAMERAS.filter((c) => c.status === "maintenance").length} Maintenance
         </Badge>
         <Badge variant="outline" className="gap-2">
           <AlertTriangle className="w-3 h-3 text-destructive" />
-          {mockCameras.filter((c) => c.hasActiveAlert).length} Active Alerts
+          {alerts.filter((a) => a.status === "active").length} Active Alerts
         </Badge>
       </div>
 
@@ -234,49 +197,55 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
               )}
               onClick={() => setSelectedCamera(camera)}
             >
-              <div className="relative aspect-video bg-muted">
-                {/* Simulated Camera Feed */}
-                <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted-foreground/10 flex items-center justify-center">
-                  {camera.status === "online" ? (
-                    <div className="relative w-full h-full">
-                      {/* Simulated video noise/static effect */}
-                      <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJ0dXJidWxlbmNlIiBiYXNlRnJlcXVlbmN5PSIwLjY1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC41Ii8+PC9zdmc+')]" />
-                      
-                      {/* AI Detection Overlay */}
-                      {showAIOverlay && alert && (
-                        <div className="absolute inset-0 pointer-events-none">
-                          {/* Detection bounding box */}
-                          <div className="absolute top-1/3 left-1/4 w-1/3 h-1/3 border-2 border-destructive animate-pulse">
-                            <div className="absolute -top-6 left-0 bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded">
-                              {alert.type.replace("_", " ").toUpperCase()} - {alert.confidence}%
-                            </div>
-                          </div>
+              <div className="relative aspect-video bg-black">
+                {/* Live MJPEG stream or offline placeholder */}
+                {camera.status === "online" && camera.streamUrl ? (
+                  <div className="relative w-full h-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={camera.streamUrl}
+                      alt={`${camera.name} live feed`}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.style.display = "none";
+                        const parent = target.parentElement;
+                        if (parent && !parent.querySelector(".stream-error")) {
+                          const el = document.createElement("div");
+                          el.className = "stream-error absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground bg-black";
+                          el.innerHTML = `<svg class="w-10 h-10 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg><span class="text-xs opacity-50">Stream unavailable — start Python backend</span>`;
+                          parent.appendChild(el);
+                        }
+                      }}
+                    />
+
+                    {/* Info bar */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-white text-sm font-medium">{camera.name}</p>
+                          <p className="text-white/60 text-xs">{camera.location}</p>
                         </div>
-                      )}
-                      
-                      {/* Camera info overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <p className="text-white text-sm font-medium">{camera.name}</p>
-                            <p className="text-white/70 text-xs">{camera.location}</p>
-                          </div>
-                          {alert && (
-                            <Badge variant="destructive" className="animate-pulse">
-                              <AlertTriangle className="w-3 h-3 mr-1" />
-                              ALERT
-                            </Badge>
-                          )}
-                        </div>
+                        {alert && (
+                          <Badge variant="destructive">
+                            <AlertTriangle className="w-3 h-3 mr-1" />
+                            ALERT
+                          </Badge>
+                        )}
                       </div>
                     </div>
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                      <Camera className="w-12 h-12" />
-                      <span className="text-sm">{camera.status === "offline" ? "Camera Offline" : "Under Maintenance"}</span>
+                  </div>
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-950">
+                    <Camera className="w-10 h-10 text-zinc-600" />
+                    <div className="text-center">
+                      <p className="text-zinc-400 text-sm font-medium">{camera.name}</p>
+                      <p className="text-zinc-600 text-xs mt-0.5">
+                        {camera.status === "maintenance" ? "Under Maintenance" : "Camera Offline"}
+                      </p>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Status indicator */}
                 <div className="absolute top-2 left-2 flex items-center gap-2">
@@ -286,7 +255,7 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
                   </Badge>
                   {camera.status === "online" && (
                     <Badge variant="secondary" className="gap-1">
-                      <span className="w-2 h-2 bg-destructive rounded-full animate-pulse" />
+                      <span className="w-2 h-2 bg-destructive rounded-full" />
                       LIVE
                     </Badge>
                   )}
@@ -316,57 +285,42 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
           {selectedCamera && (
             <div className="space-y-4">
               {/* Large Video Feed */}
-              <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
-                {selectedCamera.status === "online" ? (
+              <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
+                {selectedCamera.status === "online" && selectedCamera.streamUrl ? (
                   <div className="relative w-full h-full">
-                    <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted-foreground/20" />
-                    
-                    {/* AI Overlay for selected camera */}
-                    {showAIOverlay && getCameraAlert(selectedCamera.id) && (
-                      <div className="absolute inset-0 pointer-events-none">
-                        <div className="absolute top-1/4 left-1/3 w-1/4 h-1/3 border-2 border-destructive animate-pulse">
-                          <div className="absolute -top-6 left-0 bg-destructive text-destructive-foreground text-xs px-2 py-0.5 rounded">
-                            {getCameraAlert(selectedCamera.id)?.type.replace("_", " ").toUpperCase()} - {getCameraAlert(selectedCamera.id)?.confidence}%
-                          </div>
-                        </div>
-                        
-                        {/* AI Analysis Panel */}
-                        <div className="absolute right-4 top-4 w-64 bg-background/90 backdrop-blur rounded-lg p-3 border">
-                          <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
-                            <Eye className="w-4 h-4 text-primary" />
-                            AI Analysis
-                          </h4>
-                          <div className="space-y-2 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-muted-foreground">Detection Type:</span>
-                              <span className="font-medium">{getCameraAlert(selectedCamera.id)?.type.replace("_", " ")}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-muted-foreground">Confidence:</span>
-                              <span className="font-medium text-primary">{getCameraAlert(selectedCamera.id)?.confidence}%</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-muted-foreground">Processing:</span>
-                              <span className="font-medium">127ms</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-muted-foreground">Model:</span>
-                              <span className="font-medium">YOLOv8-Custom</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
+                    {/* Real MJPEG stream */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={selectedCamera.streamUrl}
+                      alt={`${selectedCamera.name} live feed`}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                        const parent = e.currentTarget.parentElement;
+                        if (parent && !parent.querySelector(".stream-err")) {
+                          const el = document.createElement("div");
+                          el.className = "stream-err absolute inset-0 flex flex-col items-center justify-center gap-3 text-zinc-400 bg-black";
+                          el.innerHTML = `<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg><span class="text-sm">Stream unavailable — start <code>python run_backend.py</code></span>`;
+                          parent.appendChild(el);
+                        }
+                      }}
+                    />
 
-                    {/* Timestamp overlay */}
-                    <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-1 rounded text-sm font-mono">
-                      {new Date().toLocaleString()} | {selectedCamera.id}
+
+                    {/* Bottom info bar */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-3 flex items-center justify-between">
+                      <span className="text-white/70 text-xs font-mono">
+                        {selectedCamera.id} · LIVE
+                      </span>
+                      <span className="text-white/50 text-xs font-mono">
+                        {new Date().toLocaleTimeString()}
+                      </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center h-full gap-2 text-muted-foreground">
-                    <Camera className="w-16 h-16" />
-                    <span>Camera {selectedCamera.status}</span>
+                  <div className="flex flex-col items-center justify-center h-full gap-3 text-zinc-500">
+                    <Camera className="w-14 h-14" />
+                    <p className="text-sm">{selectedCamera.name} — {selectedCamera.status}</p>
                   </div>
                 )}
               </div>
@@ -442,26 +396,37 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
                     <CardTitle className="text-sm">AI Detection Stats</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Total Detections (24h):</span>
-                      <span className="font-medium">47</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Confirmed Alerts:</span>
-                      <span className="font-medium text-primary">12</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">False Positives:</span>
-                      <span className="font-medium text-warning">3</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Accuracy:</span>
-                      <span className="font-medium">93.6%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Avg Processing:</span>
-                      <span className="font-medium">127ms</span>
-                    </div>
+                    {(() => {
+                      const camAlerts = alerts.filter((a) => a.cameraId === selectedCamera.id);
+                      const confirmed = camAlerts.filter((a) => a.status === "confirmed").length;
+                      const dismissed = camAlerts.filter((a) => a.status === "dismissed").length;
+                      const reviewed = confirmed + dismissed;
+                      const accuracy = reviewed > 0 ? Math.round((confirmed / reviewed) * 100) : null;
+                      return (
+                        <>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Total Detections:</span>
+                            <span className="font-medium">{camAlerts.length}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Confirmed:</span>
+                            <span className="font-medium text-primary">{confirmed}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Dismissed:</span>
+                            <span className="font-medium text-destructive">{dismissed}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Accuracy:</span>
+                            <span className="font-medium">{accuracy !== null ? `${accuracy}%` : "—"}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Avg Processing:</span>
+                            <span className="font-medium">127ms</span>
+                          </div>
+                        </>
+                      );
+                    })()}
                   </CardContent>
                 </Card>
               </div>

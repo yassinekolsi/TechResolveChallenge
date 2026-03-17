@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Search, User, Settings, LogOut, Moon, Sun } from "lucide-react";
+import { Bell, Search, User, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -13,23 +13,38 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { Alert } from "@/lib/mock-data";
+import { formatDistanceToNow } from "date-fns";
+import { useState, useEffect } from "react";
 
 interface HeaderProps {
   notificationCount: number;
+  alerts: Alert[];
+  onNotificationClick?: (alert: Alert) => void;
+  onViewAllNotifications?: () => void;
 }
 
-export function Header({ notificationCount }: HeaderProps) {
-  const currentTime = new Date().toLocaleTimeString("en-US", {
+export function Header({ notificationCount, alerts = [], onNotificationClick, onViewAllNotifications }: HeaderProps) {
+  const recentAlerts = (alerts ?? []).slice(0, 5);
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+    const interval = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentTime = now?.toLocaleTimeString("en-US", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-  });
-  const currentDate = new Date().toLocaleDateString("en-US", {
+  }) ?? "";
+  const currentDate = now?.toLocaleDateString("en-US", {
     weekday: "long",
     year: "numeric",
     month: "long",
     day: "numeric",
-  });
+  }) ?? "";
 
   return (
     <header className="flex items-center justify-between h-16 px-6 bg-card border-b border-border">
@@ -68,29 +83,34 @@ export function Header({ notificationCount }: HeaderProps) {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel>Recent Notifications</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="flex flex-col items-start gap-1 py-3">
-              <div className="flex items-center gap-2 w-full">
-                <span className="w-2 h-2 bg-destructive rounded-full" />
-                <span className="font-medium text-sm">Critical Alert: Fall Detected</span>
-              </div>
-              <span className="text-xs text-muted-foreground pl-4">Main Entrance - Just now</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="flex flex-col items-start gap-1 py-3">
-              <div className="flex items-center gap-2 w-full">
-                <span className="w-2 h-2 bg-yellow-500 rounded-full" />
-                <span className="font-medium text-sm">Warning: Waste Dumping</span>
-              </div>
-              <span className="text-xs text-muted-foreground pl-4">Garden Area - 10 min ago</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="flex flex-col items-start gap-1 py-3">
-              <div className="flex items-center gap-2 w-full">
-                <span className="w-2 h-2 bg-primary rounded-full" />
-                <span className="font-medium text-sm">Camera CAM-007 offline</span>
-              </div>
-              <span className="text-xs text-muted-foreground pl-4">Dormitory - 1 hour ago</span>
-            </DropdownMenuItem>
+            {recentAlerts.length === 0 ? (
+              <DropdownMenuItem className="justify-center text-muted-foreground py-4">
+                No recent alerts
+              </DropdownMenuItem>
+            ) : (
+              recentAlerts.map((alert) => (
+                <DropdownMenuItem
+                  key={alert.id}
+                  className="flex flex-col items-start gap-1 py-3 cursor-pointer"
+                  onClick={() => onNotificationClick?.(alert)}
+                >
+                  <div className="flex items-center gap-2 w-full">
+                    <span
+                      className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                        alert.severity === "critical" ? "bg-destructive" : "bg-yellow-500"
+                      }`}
+                    />
+                    <span className="font-medium text-sm truncate">{alert.description}</span>
+                  </div>
+                  <span className="text-xs text-muted-foreground pl-4">
+                    {alert.location} &mdash;{" "}
+                    {formatDistanceToNow(new Date(alert.timestamp), { addSuffix: true })}
+                  </span>
+                </DropdownMenuItem>
+              ))
+            )}
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="justify-center text-primary">
+            <DropdownMenuItem className="justify-center text-primary cursor-pointer" onClick={() => onViewAllNotifications?.()}>
               View all notifications
             </DropdownMenuItem>
           </DropdownMenuContent>

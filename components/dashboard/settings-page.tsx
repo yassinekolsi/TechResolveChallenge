@@ -38,13 +38,13 @@ import {
   Info,
   CheckCircle2,
 } from "lucide-react";
-import { mockAISettings, mockNotificationSettings, AIDetectionSettings, NotificationSettings } from "@/lib/mock-data";
+import { DEFAULT_AI_SETTINGS, DEFAULT_NOTIFICATION_SETTINGS, AIDetectionSettings, NotificationSettings } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 export function SettingsPage() {
   const { toast } = useToast();
-  const [aiSettings, setAISettings] = useState<AIDetectionSettings>(mockAISettings);
-  const [notificationSettings, setNotificationSettings] = useState<NotificationSettings>(mockNotificationSettings);
+  const [aiSettings, setAISettings] = useState<AIDetectionSettings>(DEFAULT_AI_SETTINGS);
+  const [notificationSettings, setNotificationSettings] = useState<NotificationSettings>(DEFAULT_NOTIFICATION_SETTINGS);
   const [hasChanges, setHasChanges] = useState(false);
 
   const updateAISetting = <K extends keyof AIDetectionSettings>(key: K, value: AIDetectionSettings[K]) => {
@@ -66,8 +66,8 @@ export function SettingsPage() {
   };
 
   const handleReset = () => {
-    setAISettings(mockAISettings);
-    setNotificationSettings(mockNotificationSettings);
+    setAISettings(DEFAULT_AI_SETTINGS);
+    setNotificationSettings(DEFAULT_NOTIFICATION_SETTINGS);
     setHasChanges(false);
     toast({
       title: "Settings reset",

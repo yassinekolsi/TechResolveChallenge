@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npx next:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -X DELETE http://localhost:3000/api/incidents)",
+      "Bash(grep -r \"violence_engine\\\\|process_video\\\\|db_client\\\\|bootstrap_device\\\\|smoke_test\" e:/n/TRC3.0 --include=*.py --include=*.ts --include=*.tsx --include=*.js -l)",
+      "Bash(grep -rn from.*actions e:/n/TRC3.0/app e:/n/TRC3.0/components --include=*.tsx --include=*.ts)"
+    ]
+  }
+}
