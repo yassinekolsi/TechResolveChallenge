@@ -1,5 +1,23 @@
 [
   {
+    "id": "live-camera-1-desk-1773711862579",
+    "device_id": "camera-1-desk",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.1% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T01:44:22Z"
+  },
+  {
+    "id": "live-camera-1-desk-1773711828684",
+    "device_id": "camera-1-desk",
+    "type": "SAFETY",
+    "severity": "CRITICAL",
+    "description": "Unauthorized Access detected with 90.5% confidence.",
+    "status": "UNACKNOWLEDGED",
+    "created_at": "2026-03-17T01:43:48Z"
+  },
+  {
     "id": "live-camera-1-desk-1773711326836",
     "device_id": "camera-1-desk",
     "type": "SAFETY",
@@ -430,23 +448,5 @@
     "description": "Unauthorized Access detected with 88.1% confidence.",
     "status": "UNACKNOWLEDGED",
     "created_at": "2026-03-17T01:02:15Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709335250",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 89.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:15Z"
-  },
-  {
-    "id": "live-camera-1-desk-1773709334986",
-    "device_id": "camera-1-desk",
-    "type": "SAFETY",
-    "severity": "WARNING",
-    "description": "Unauthorized Access detected with 87.7% confidence.",
-    "status": "UNACKNOWLEDGED",
-    "created_at": "2026-03-17T01:02:14Z"
   }
 ]

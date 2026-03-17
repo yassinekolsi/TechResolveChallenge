@@ -2,9 +2,9 @@ import os
 import time
 import json
 import collections
+import threading
 import cv2
 import logging
-import threading
 from datetime import datetime, timezone
 from flask import Flask, Response
 from ultralytics import YOLO
@@ -288,12 +288,10 @@ def _annotate_frame(frame, results, cam_id: str):
     return frame
 
 
-def _save_video_clip(cam_id: str, suffix: str = "") -> str | None:
-    """Save the frame buffer as a browser-playable H.264 MP4 clip using imageio."""
-    buf = _clip_buffers.get(cam_id)
-    if not buf or len(buf) < 10:
+def _save_video_clip_from_frames(frames: list, cam_id: str, suffix: str = "") -> str | None:
+    """Save pre-captured frames as a browser-playable H.264 MP4 clip using imageio."""
+    if not frames or len(frames) < 10:
         return None
-    frames = list(buf)
     timestamp = int(time.time())
     filename = f"clip_{cam_id}_{timestamp}{suffix}.mp4"
     filepath = os.path.join(INCIDENTS_DIR, filename)
@@ -428,49 +426,66 @@ def process_detections(results, frame, cam_id: str):
             avg_conf = tracker["conf_sum"] / tracker["conf_count"]
 
             if avg_conf >= SUSTAINED_ALERT_THRESHOLD:
-                # Average is above 90% — FIRE the alert!
+                # Average is above threshold — FIRE the alert!
                 tracker["fired"] = True
                 incident_name = best_target["name"]
                 log.info(
                     f"SUSTAINED ALERT FIRED: {incident_name} on {cam_id} — avg {avg_conf*100:.1f}% over {elapsed:.1f}s ({tracker['conf_count']} readings)"
                 )
 
-                # Save video clip from frame buffer
-                clip_filename = _save_video_clip(cam_id, f"_{incident_name.replace(' ', '_')}")
-                clip_url = f"http://localhost:{PROCESSED_FEED_PORT}/clips/{clip_filename}" if clip_filename else None
+                # Snapshot data for background thread (don't block camera loop)
+                frozen_frames = list(_clip_buffers.get(cam_id, []))
+                frozen_frame = frame.copy()
+                frozen_target = dict(best_target)
+                frozen_avg = avg_conf
 
-                _record_live_detection(cam_id, best_target["type"], incident_name, avg_conf)
+                def _fire_alert_bg():
+                    """Background thread: encode video, save snapshot, insert DB."""
+                    try:
+                        # 1. Save video clip (the expensive part)
+                        clip_filename = _save_video_clip_from_frames(
+                            frozen_frames, cam_id, f"_{incident_name.replace(' ', '_')}"
+                        )
+                        clip_url = f"http://localhost:{PROCESSED_FEED_PORT}/clips/{clip_filename}" if clip_filename else None
 
-                # 1. Apply Privacy Filter
-                safe_frame = apply_privacy_blur(frame.copy())
+                        _record_live_detection(cam_id, frozen_target["type"], incident_name, frozen_avg)
 
-                # 2. Save blurred snapshot
-                timestamp = int(time.time())
-                filename = f"incident_{cam_id}_{timestamp}.jpg"
-                filepath = os.path.join(INCIDENTS_DIR, filename)
-                cv2.imwrite(filepath, safe_frame)
+                        # 2. Apply Privacy Filter
+                        safe_frame = apply_privacy_blur(frozen_frame)
 
-                # 3. Insert to database (include clip URL + average confidence)
-                desc = f"{incident_name} detected with {avg_conf*100:.1f}% confidence."
-                if clip_url:
-                    desc += f" Video: {clip_url}"
-                insert_incident(
-                    device_id=cam_id,
-                    incident_type=best_target["type"],
-                    severity=best_target["severity"],
-                    description=desc,
-                    image_path=filepath,
-                    estimated_impact="Requires immediate review.",
-                )
+                        # 3. Save blurred snapshot
+                        ts = int(time.time())
+                        snap_name = f"incident_{cam_id}_{ts}.jpg"
+                        snap_path = os.path.join(INCIDENTS_DIR, snap_name)
+                        cv2.imwrite(snap_path, safe_frame)
 
-                # 4. Notify frontend
-                if _should_emit_frontend(cam_id, best_target["type"]):
-                    _notify_frontend_alert(
-                        cam_id=cam_id,
-                        target=best_target,
-                        conf=avg_conf,
-                        description=desc,
-                    )
+                        # 4. Insert to database
+                        desc = f"{incident_name} detected with {frozen_avg*100:.1f}% confidence."
+                        if clip_url:
+                            desc += f" Video: {clip_url}"
+                        insert_incident(
+                            device_id=cam_id,
+                            incident_type=frozen_target["type"],
+                            severity=frozen_target["severity"],
+                            description=desc,
+                            image_path=snap_path,
+                            estimated_impact="Requires immediate review.",
+                        )
+
+                        # 5. Notify frontend
+                        if _should_emit_frontend(cam_id, frozen_target["type"]):
+                            _notify_frontend_alert(
+                                cam_id=cam_id,
+                                target=frozen_target,
+                                conf=frozen_avg,
+                                description=desc,
+                            )
+                        log.info(f"Background alert processing complete for {incident_name} on {cam_id}")
+                    except Exception as e:
+                        log.error(f"Background alert processing failed: {e}")
+
+                t = threading.Thread(target=_fire_alert_bg, daemon=True)
+                t.start()
             else:
                 # Average below 90% after 15s — reset and start a new window
                 log.info(
