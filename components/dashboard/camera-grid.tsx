@@ -163,6 +163,8 @@ export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridP
               <div className="absolute inset-0 bg-gradient-to-br from-secondary to-muted">
                 {camera.streamUrl && camera.status === "online" ? (
                   <MjpegImg src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
+                ) : camera.placeholderUrl ? (
+                  <img src={camera.placeholderUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover opacity-80" />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4">
                     <WifiOff className="w-7 h-7 text-muted-foreground/25" />

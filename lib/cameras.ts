@@ -5,6 +5,7 @@ export interface CameraConfig {
   zone: string;
   status: "online" | "offline" | "maintenance";
   streamUrl: string;
+  placeholderUrl?: string;
 }
 
 // Static camera registry — add / edit entries as new cameras are connected.
@@ -26,6 +27,7 @@ export const CAMERAS: CameraConfig[] = [
     zone: "Green Areas",
     status: "offline",
     streamUrl: "",
+    placeholderUrl: "/cam-garden.jpg",
   },
   {
     id: "CAM-003",
@@ -34,6 +36,7 @@ export const CAMERAS: CameraConfig[] = [
     zone: "Parking",
     status: "offline",
     streamUrl: "",
+    placeholderUrl: "/cam-parking.jpg",
   },
   {
     id: "CAM-004",
@@ -42,6 +45,7 @@ export const CAMERAS: CameraConfig[] = [
     zone: "Common Areas",
     status: "offline",
     streamUrl: "",
+    placeholderUrl: "/cam-cafeteria.jpg",
   },
 ];
 

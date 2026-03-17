@@ -44,27 +44,12 @@ export function Sidebar({ activeView, onViewChange, alertCount }: SidebarProps) 
       >
         {/* Header */}
         <div className="flex items-center gap-3 p-4 border-b border-sidebar-border min-h-[64px]">
-          {/* EyeQ Logo Mark */}
-          <div className="shrink-0">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Camera-eye circle */}
-              <circle cx="18" cy="18" r="16" stroke="currentColor" strokeWidth="2.5" className="text-primary" fill="none"/>
-              {/* Horizontal scan lines */}
-              <path d="M4 14 Q18 10 32 14" stroke="currentColor" strokeWidth="1.5" className="text-primary" fill="none" strokeLinecap="round"/>
-              <path d="M4 22 Q18 26 32 22" stroke="currentColor" strokeWidth="1.5" className="text-primary" fill="none" strokeLinecap="round"/>
-              {/* Pupil */}
-              <circle cx="18" cy="18" r="4" fill="currentColor" className="text-primary"/>
-              {/* Q tail */}
-              <line x1="29" y1="27" x2="34" y2="33" stroke="currentColor" strokeWidth="2.5" className="text-primary" strokeLinecap="round"/>
-            </svg>
-          </div>
-          {!collapsed && (
-            <div className="flex-1 min-w-0">
-              <h1 className="text-base font-bold text-sidebar-foreground tracking-tight">
-                EyeQ
-              </h1>
-              <p className="text-[10px] text-muted-foreground tracking-widest uppercase">Shaping Conscience</p>
+          {collapsed ? (
+            <div className="shrink-0">
+              <img src="/eyeq-logo-img.jpg" alt="EyeQ" className="h-9 w-auto object-contain" />
             </div>
+          ) : (
+            <img src="/eyeq-logo-img.jpg" alt="EyeQ" className="h-9 w-auto object-contain" />
           )}
         </div>
 

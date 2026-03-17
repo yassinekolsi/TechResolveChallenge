@@ -35,6 +35,7 @@ export interface Camera {
   zone: string;
   status: "online" | "offline" | "maintenance";
   streamUrl: string;
+  placeholderUrl?: string;
   hasActiveAlert: boolean;
   lastAlert?: Date;
 }
