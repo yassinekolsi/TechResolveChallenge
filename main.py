@@ -20,8 +20,9 @@ from privacy_filter import apply_privacy_blur
 class MJPEGStream:
     """Thread-safe MJPEG reader using requests — reliable on Windows."""
 
-    def __init__(self, url: str):
+    def __init__(self, url: str, clip_buffer: collections.deque | None = None):
         self.url = url
+        self._clip_buffer = clip_buffer  # filled at camera fps for rich clips
         self._frame = None
         self._lock = threading.Lock()
         self._running = False
@@ -57,6 +58,9 @@ class MJPEGStream:
                         if arr is not None:
                             with self._lock:
                                 self._frame = arr
+                            # Feed clip buffer at full camera fps
+                            if self._clip_buffer is not None:
+                                self._clip_buffer.append(arr)
                             frame_count += 1
                             if frame_count == 1:
                                 log.info(f"MJPEGStream: first frame from {self.url} shape={arr.shape}")
@@ -106,7 +110,7 @@ DETECTOR_CONFIGS = [
         "incident_type": "SAFETY",
         "incident_severity": "CRITICAL",
         "incident_name": "Fight / Violence",
-        "sustained_seconds": 3,       # alert fires after 3s of continuous detection
+        "sustained_seconds": 1,        # alert fires after 1s of continuous detection
         "confidence_threshold": 0.40,
     },
 ]
@@ -289,16 +293,21 @@ def _notify_frontend_alert(
 
 
 def _save_video_clip_from_frames(frames: list, cam_id: str, suffix: str = "") -> str | None:
-    if not frames or len(frames) < 10:
+    if not frames:
+        log.warning(f"[clip] No frames for {cam_id}, skipping")
+        return None
+    log.info(f"[clip] Saving {len(frames)} frames for {cam_id}")
+    if len(frames) < 3:
+        log.warning(f"[clip] Too few frames ({len(frames)}) for {cam_id}, skipping")
         return None
     timestamp = int(time.time())
     filename = f"clip_{cam_id}_{timestamp}{suffix}.mp4"
     filepath = os.path.join(INCIDENTS_DIR, filename)
     try:
         import imageio.v3 as iio
-        rgb_frames = [cv2.cvtColor(f, cv2.COLOR_BGR2RGB) for f in frames]
+        rgb_frames = np.stack([cv2.cvtColor(f, cv2.COLOR_BGR2RGB) for f in frames])
         iio.imwrite(filepath, rgb_frames, fps=15, codec="libx264", plugin="pyav")
-        log.info(f"Saved clip: {filepath} ({len(frames)} frames, {os.path.getsize(filepath)//1024}KB)")
+        log.info(f"[clip] Saved: {filepath} ({len(frames)} frames, {os.path.getsize(filepath)//1024}KB)")
         return filename
     except ImportError:
         log.warning("imageio not available, trying legacy fallback")
@@ -537,6 +546,64 @@ def _annotate_frame(frame, annotations: list):
 
 # ── Sustained-Alert Logic ─────────────────────────────────────────────────────
 
+def _fire_detection_alert(
+    detector_key: str,
+    cam_id: str,
+    trigger_info: dict,
+    report_conf: float,
+    frame,
+    reason: str = "",
+) -> None:
+    """Save clip + snapshot, store in DB, notify frontend. Runs in background thread."""
+    incident_name = trigger_info["name"]
+    cam_label = next(
+        (c.get("label", cam_id) for c in CAMERA_STREAMS if c["id"] == cam_id), cam_id
+    )
+    log.info(
+        f"[{detector_key}] *** ALERT FIRED: {incident_name} on {cam_id} "
+        f"— {report_conf*100:.1f}%{' (' + reason + ')' if reason else ''} ***"
+    )
+
+    frozen_frames = list(_clip_buffers.get(cam_id, []))
+    frozen_frame = frame.copy()
+    frozen_trigger = dict(trigger_info)
+
+    def _bg(
+        _cam_id=cam_id, _cam_label=cam_label,
+        _frames=frozen_frames, _frame=frozen_frame,
+        _trigger=frozen_trigger, _avg=report_conf,
+        _name=incident_name, _dkey=detector_key,
+    ):
+        try:
+            clip_filename = _save_video_clip_from_frames(
+                _frames, _cam_id, f"_{''.join(c if c.isalnum() or c == '_' else '_' for c in _name)}"
+            )
+            clip_url = f"/incidents/{clip_filename}" if clip_filename else None
+
+            _record_live_detection(_cam_id, _trigger["type"], _name, _avg)
+
+            safe_frame = apply_privacy_blur(_frame)
+            ts = int(time.time())
+            snap_name = f"incident_{_cam_id}_{ts}.jpg"
+            cv2.imwrite(os.path.join(INCIDENTS_DIR, snap_name), safe_frame)
+            snap_url = f"/incidents/{snap_name}"
+
+            target = {"type": _name, "severity": _trigger["severity"]}
+            if _should_emit_frontend(_cam_id, _trigger["type"]):
+                _notify_frontend_alert(
+                    cam_id=_cam_id, cam_label=_cam_label, target=target,
+                    conf=_avg,
+                    description=f"{_name} detected with {_avg*100:.1f}% confidence.",
+                    image_url=snap_url,
+                    video_url=clip_url,
+                )
+            log.info(f"[{_dkey}] Alert complete for {_name} on {_cam_label} — clip={'yes' if clip_url else 'no'}")
+        except Exception as e:
+            log.error(f"[{_dkey}] Background alert failed: {e}")
+
+    threading.Thread(target=_bg, daemon=True).start()
+
+
 def _handle_sustained_alert(
     detector_key: str,
     cfg: dict,
@@ -545,9 +612,8 @@ def _handle_sustained_alert(
     cam_id: str,
 ) -> None:
     """
-    Track how long a detection has been continuous.
-    Fires an alert once it's sustained for cfg['sustained_seconds'].
-    After firing, resets so the same event can trigger again later.
+    Track detection continuity. Fires after cfg['sustained_seconds'].
+    Also fires immediately when detection drops if enough evidence was seen.
     """
     now = time.time()
     best_conf, trigger_info, box = detection
@@ -561,6 +627,8 @@ def _handle_sustained_alert(
             "conf_sum": best_conf,
             "conf_count": 1,
             "conf_max": best_conf,
+            "trigger_info": trigger_info,
+            "last_frame": frame,
         }
         log.info(
             f"[{detector_key}] Tracking {trigger_info['name']} on {cam_id} "
@@ -573,20 +641,19 @@ def _handle_sustained_alert(
     tracker["conf_count"] += 1
     tracker["last_seen"] = now
     tracker["conf_max"] = max(tracker.get("conf_max", best_conf), best_conf)
+    tracker["trigger_info"] = trigger_info
+    tracker["last_frame"] = frame
     elapsed = now - tracker["first_seen"]
 
     if elapsed < cfg["sustained_seconds"]:
-        return  # still within the window
+        return  # still building the window
 
     if tracker["fired"]:
-        # Reset so the same type of event can fire again after a gap
         _sustained_tracker.pop(tracker_key, None)
         return
 
     avg_conf = tracker["conf_sum"] / tracker["conf_count"]
-    max_conf = tracker.get("conf_max", avg_conf)
-    # Use max seen during the window — sustained detection already proves certainty
-    report_conf = max_conf
+    report_conf = tracker["conf_max"]
 
     if avg_conf < cfg["confidence_threshold"]:
         log.info(
@@ -595,65 +662,35 @@ def _handle_sustained_alert(
         _sustained_tracker.pop(tracker_key, None)
         return
 
-    # ── FIRE ─────────────────────────────────────────────────────────────
     tracker["fired"] = True
-    incident_name = trigger_info["name"]
-    cam_label = next(
-        (c.get("label", cam_id) for c in CAMERA_STREAMS if c["id"] == cam_id), cam_id
-    )
-    log.info(
-        f"[{detector_key}] *** ALERT FIRED: {incident_name} on {cam_id} "
-        f"— peak {report_conf*100:.1f}% (avg {avg_conf*100:.1f}%) over {elapsed:.1f}s ***"
-    )
+    _fire_detection_alert(detector_key, cam_id, trigger_info, report_conf, frame, f"sustained {elapsed:.1f}s")
 
-    # Snapshot everything before handing off to background thread
-    frozen_frames = list(_clip_buffers.get(cam_id, []))
-    frozen_frame = frame.copy()
-    frozen_trigger = dict(trigger_info)
-    frozen_avg = report_conf
-    frozen_key = detector_key
 
-    def _fire_alert_bg(
-        _cam_id=cam_id,
-        _cam_label=cam_label,
-        _frames=frozen_frames,
-        _frame=frozen_frame,
-        _trigger=frozen_trigger,
-        _avg=frozen_avg,
-        _name=incident_name,
-        _dkey=frozen_key,
-    ):
-        try:
-            clip_filename = _save_video_clip_from_frames(
-                _frames, _cam_id, f"_{_name.replace(' ', '_')}"
+def _flush_tracker_on_gap(detector_key: str, cfg: dict, cam_id: str) -> None:
+    """
+    Called when no detection is seen for >1.5s.
+    If the tracker accumulated enough evidence before the gap, fire before discarding.
+    Minimum bar: >= 2 positive frames with avg confidence >= threshold.
+    """
+    tracker_key = f"{cam_id}::{detector_key}"
+    tk = _sustained_tracker.get(tracker_key)
+    if not tk:
+        return
+    if (time.time() - tk.get("last_seen", 0)) <= 1.5:
+        return  # gap not long enough yet
+
+    if not tk.get("fired") and tk.get("conf_count", 0) >= 2:
+        avg_conf = tk["conf_sum"] / tk["conf_count"]
+        if avg_conf >= cfg["confidence_threshold"]:
+            tk["fired"] = True
+            _fire_detection_alert(
+                detector_key, cam_id,
+                tk["trigger_info"], tk["conf_max"],
+                tk["last_frame"],
+                f"gap-flush, {tk['conf_count']} frames",
             )
-            clip_url = f"/incidents/{clip_filename}" if clip_filename else None
 
-            _record_live_detection(_cam_id, _trigger["type"], _name, _avg)
-
-            safe_frame = apply_privacy_blur(_frame)
-            ts = int(time.time())
-            snap_name = f"incident_{_cam_id}_{ts}.jpg"
-            cv2.imwrite(os.path.join(INCIDENTS_DIR, snap_name), safe_frame)
-            snap_url = f"/incidents/{snap_name}"
-
-            # Use the incident name as the type so the frontend can match it
-            target = {"type": _name, "severity": _trigger["severity"]}
-            if _should_emit_frontend(_cam_id, _trigger["type"]):
-                _notify_frontend_alert(
-                    cam_id=_cam_id,
-                    cam_label=_cam_label,
-                    target=target,
-                    conf=_avg,
-                    description=f"{_name} detected with {_avg*100:.1f}% confidence.",
-                    image_url=snap_url,
-                    video_url=clip_url,
-                )
-            log.info(f"[{_dkey}] Alert processing complete for {_name} on {_cam_label}")
-        except Exception as e:
-            log.error(f"[{_dkey}] Background alert failed: {e}")
-
-    threading.Thread(target=_fire_alert_bg, daemon=True).start()
+    _sustained_tracker.pop(tracker_key, None)
 
 
 # ── Main Loop ─────────────────────────────────────────────────────────────────
@@ -685,9 +722,10 @@ def main():
                     "Skipping %s: stream unavailable or not MJPEG (%s)", cam["id"], cam["url"]
                 )
                 continue
-            vs = MJPEGStream(cam["url"]).start()
+            buf = collections.deque(maxlen=CLIP_BUFFER_FRAMES)
+            _clip_buffers[cam["id"]] = buf
+            vs = MJPEGStream(cam["url"], clip_buffer=buf).start()
             streams.append({"id": cam["id"], "vs": vs})
-            _clip_buffers[cam["id"]] = collections.deque(maxlen=CLIP_BUFFER_FRAMES)
             log.info(f"Opened stream for {cam['id']} at {cam['url']}")
         except Exception as e:
             log.error(f"Failed to open stream for {cam['id']}: {e}")
@@ -732,10 +770,7 @@ def main():
                             }
                         _handle_sustained_alert(det_key, detector["cfg"], best, frame, cam_id)
                     else:
-                        # Only reset if detection has been absent for >1.5s
-                        tk = _sustained_tracker.get(f"{cam_id}::{det_key}")
-                        if tk and (time.time() - tk.get("last_seen", 0)) > 1.5:
-                            _sustained_tracker.pop(f"{cam_id}::{det_key}", None)
+                        _flush_tracker_on_gap(det_key, detector["cfg"], cam_id)
 
                 # If no detector saw anything, clear the live overlay
                 if not any_detection:
@@ -749,8 +784,7 @@ def main():
                     with _frame_lock:
                         _latest_frames[cam_id] = jpeg.tobytes()
 
-                # Keep rolling frame buffer for clip recording
-                _clip_buffers[cam_id].append(frame.copy())
+                # Clip buffer is filled by MJPEGStream thread at full camera fps
 
             if _safe_wait_key():
                 break
