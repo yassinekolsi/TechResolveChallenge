@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,11 +30,11 @@ import {
   BellOff,
 } from "lucide-react";
 import { 
-  mockAlerts, 
   Alert, 
   AlertSeverity, 
   AlertStatus, 
-  alertTypeLabels 
+  alertTypeLabels,
+  type AlertType,
 } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
@@ -43,14 +43,53 @@ interface AlertsPageProps {
   onViewIncident?: (alertId: string) => void;
 }
 
+function parseConfidence(description: string): number {
+  const match = description.match(/(\d+(?:\.\d+)?)%\s*confidence/i);
+  return match ? Number.parseFloat(match[1]) : 0;
+}
+
+function mapIncidentType(type: string): AlertType {
+  const normalized = type.toUpperCase();
+  if (normalized === "ENVIRONMENTAL") return "fire";
+  return "unauthorized_access";
+}
+
 export function AlertsPage({ onViewIncident }: AlertsPageProps) {
-  const [alerts, setAlerts] = useState<Alert[]>(mockAlerts);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
   const [selectedAlerts, setSelectedAlerts] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [severityFilter, setSeverityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [activeTab, setActiveTab] = useState("active");
+
+  // Fetch real incidents from database
+  useEffect(() => {
+    const fetchAlerts = async () => {
+      try {
+        const res = await fetch("/api/incidents", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const mapped: Alert[] = (data as Array<Record<string, unknown>>).map((inc: Record<string, unknown>) => ({
+          id: inc.id as string,
+          type: mapIncidentType(inc.type as string),
+          severity: (inc.severity as string)?.toLowerCase() === "warning" ? "warning" as const : "critical" as const,
+          status: inc.status === "UNACKNOWLEDGED" ? "active" as const : "resolved" as const,
+          timestamp: new Date(inc.created_at as string),
+          location: (inc.device_label as string) ?? (inc.device_id as string),
+          cameraId: inc.device_id as string,
+          cameraName: (inc.device_label as string) ?? (inc.device_id as string),
+          description: inc.description as string,
+          confidence: parseConfidence(inc.description as string),
+          imageUrl: (inc.image_url as string) || "/incidents/fallback.jpg",
+        }));
+        setAlerts(mapped);
+      } catch { /* ignore */ }
+    };
+    fetchAlerts();
+    const interval = setInterval(fetchAlerts, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const filteredAlerts = alerts.filter((alert) => {
     const matchesSearch = 
@@ -326,9 +365,26 @@ export function AlertsPage({ onViewIncident }: AlertsPageProps) {
                                   {alert.status}
                                 </Badge>
                               </div>
-                              <p className="text-sm text-muted-foreground line-clamp-2">
-                                {alert.description}
-                              </p>
+                              {(() => {
+                                // Extract video URL from description if present
+                                const videoMatch = alert.description.match(/Video:\s*(http\S+)/);
+                                const cleanDesc = alert.description.replace(/\s*Video:\s*http\S+/, "");
+                                return (
+                                  <>
+                                    <p className="text-sm text-muted-foreground line-clamp-2">
+                                      {cleanDesc}
+                                    </p>
+                                    {videoMatch && (
+                                      <video
+                                        src={videoMatch[1]}
+                                        controls
+                                        className="mt-2 rounded-lg w-full max-w-[320px] border border-border"
+                                        style={{ maxHeight: "180px" }}
+                                      />
+                                    )}
+                                  </>
+                                );
+                              })()}
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">

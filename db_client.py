@@ -64,6 +64,18 @@ _last_alert_time: dict[str, float] = {}
 # The AI might detect fire on Camera 1 every frame — we only write once
 # per cooldown window.
 COOLDOWN_SECONDS: int = 120
+INCIDENTS_TABLE: str = os.environ.get("SUPABASE_INCIDENTS_TABLE", "Incident")
+DEVICE_TABLE: str = os.environ.get("SUPABASE_DEVICE_TABLE", "Device")
+LOCATION_TABLE: str = os.environ.get("SUPABASE_LOCATION_TABLE", "Location")
+SNAPSHOT_BUCKET: str = os.environ.get("SUPABASE_SNAPSHOT_BUCKET", "incident-snapshots")
+_storage_upload_disabled: bool = False
+
+
+def _table_name_fallback(name: str) -> str:
+    """Switch between lowercase and Prisma-style PascalCase table names."""
+    if not name:
+        return name
+    return name[0].upper() + name[1:] if name[0].islower() else name.lower()
 
 
 def _is_throttled(device_id: str, incident_type: str) -> bool:
@@ -121,20 +133,29 @@ def insert_incident(
         return None
 
     # ── 2. Optional image upload ─────────────────────────────────────
+    global _storage_upload_disabled
     image_url: Optional[str] = None
-    if image_path and os.path.isfile(image_path):
+    if image_path and os.path.isfile(image_path) and not _storage_upload_disabled:
         try:
             file_name = f"{device_id}_{int(time.time())}_{Path(image_path).name}"
             with open(image_path, "rb") as f:
-                supabase.storage.from_("incident-snapshots").upload(
+                supabase.storage.from_(SNAPSHOT_BUCKET).upload(
                     path=file_name,
                     file=f,
                     file_options={"content-type": "image/jpeg"},
                 )
-            image_url = supabase.storage.from_("incident-snapshots").get_public_url(file_name)
+            image_url = supabase.storage.from_(SNAPSHOT_BUCKET).get_public_url(file_name)
             log.info("Uploaded snapshot → %s", image_url[:80])
         except Exception as e:
-            log.warning("Image upload failed (continuing without image): %s", e)
+            message = str(e)
+            if "Bucket not found" in message:
+                _storage_upload_disabled = True
+                log.warning(
+                    "Image bucket '%s' not found; disabling further uploads and continuing without images.",
+                    SNAPSHOT_BUCKET,
+                )
+            else:
+                log.warning("Image upload failed (continuing without image): %s", e)
 
     # ── 3. Insert row ────────────────────────────────────────────────
     row = {
@@ -150,23 +171,39 @@ def insert_incident(
         row["estimated_impact"] = estimated_impact
 
     try:
-        result = supabase.table("Incident").insert(row).execute()
-        inserted = result.data[0] if result.data else row
-        log.info(
-            "✅ INSERTED incident: [%s] %s on device %s",
-            severity,
-            incident_type,
-            device_id[:8],
-        )
-
-        # ── 4. Start cooldown ────────────────────────────────────────
-        _record_alert_time(device_id, incident_type)
-
-        return inserted
-
+        result = supabase.table(INCIDENTS_TABLE).insert(row).execute()
     except Exception as e:
-        log.error("❌ INSERT FAILED: %s", e)
-        return None
+        message = str(e)
+        fallback_table = _table_name_fallback(INCIDENTS_TABLE)
+        if "schema cache" in message and fallback_table != INCIDENTS_TABLE:
+            try:
+                log.warning(
+                    "Insert failed on table '%s'; retrying with '%s'",
+                    INCIDENTS_TABLE,
+                    fallback_table,
+                )
+                result = supabase.table(fallback_table).insert(row).execute()
+            except Exception as retry_error:
+                log.error("❌ INSERT FAILED: %s", retry_error)
+                _record_alert_time(device_id, incident_type)
+                return None
+        else:
+            log.error("❌ INSERT FAILED: %s", e)
+            _record_alert_time(device_id, incident_type)
+            return None
+
+    inserted = result.data[0] if result.data else row
+    log.info(
+        "✅ INSERTED incident: [%s] %s on device %s",
+        severity,
+        incident_type,
+        device_id[:8],
+    )
+
+    # ── 4. Start cooldown ────────────────────────────────────────
+    _record_alert_time(device_id, incident_type)
+
+    return inserted
 
 
 # ── Utility: seed a device + location (for initial setup) ────────────
@@ -181,14 +218,14 @@ def seed_device(
     """
     try:
         loc_result = (
-            supabase.table("Location")
+            supabase.table(LOCATION_TABLE)
             .insert({"name": location_name, "zone_type": zone_type})
             .execute()
         )
         location_id = loc_result.data[0]["id"]
 
         dev_result = (
-            supabase.table("Device")
+            supabase.table(DEVICE_TABLE)
             .insert({
                 "location_id": location_id,
                 "ip_address": ip_address,

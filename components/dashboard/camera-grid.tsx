@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,19 +23,56 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Camera } from "@/lib/mock-data";
+import type { Alert, Camera } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
 interface CameraGridProps {
   cameras: Camera[];
+  alerts?: Alert[];
   onCameraSelect?: (camera: Camera) => void;
 }
 
-export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
+export function CameraGrid({ cameras, alerts = [], onCameraSelect }: CameraGridProps) {
   const [layout, setLayout] = useState<"2x2" | "3x3">("2x2");
   const [selectedCamera, setSelectedCamera] = useState<string | null>(null);
 
   const displayCameras = layout === "2x2" ? cameras.slice(0, 4) : cameras.slice(0, 9);
+
+  const getCameraActiveAlert = (cameraId: string) => {
+    return alerts.find((alert) => alert.status === "active" && alert.cameraId === cameraId);
+  };
+
+  // Poll the processed feed server for real-time detection confidence
+  const [liveConfidence, setLiveConfidence] = useState<Record<string, { name: string; confidence: number }>>({}); 
+  useEffect(() => {
+    const poll = async () => {
+      try {
+        const res = await fetch("http://localhost:5001/latest_detection");
+        if (res.ok) {
+          const data = await res.json();
+          const mapped: Record<string, { name: string; confidence: number }> = {};
+          for (const [camId, det] of Object.entries(data)) {
+            const d = det as { name?: string; confidence?: number };
+            if (d.name && d.confidence) {
+              mapped[camId] = { name: d.name, confidence: d.confidence };
+            }
+          }
+          setLiveConfidence(mapped); // exact snapshot — missing cameras = no badge
+        } else {
+          setLiveConfidence({}); // backend error — clear everything
+        }
+      } catch {
+        setLiveConfidence({}); // backend down — clear all badges
+      }
+    };
+    poll();
+    const interval = setInterval(poll, 200);
+    return () => clearInterval(interval);
+  }, []);
+
+  const formatAlertType = (type: Alert["type"]) => {
+    return type.replace(/_/g, " ").toUpperCase();
+  };
 
   const getStatusIcon = (status: Camera["status"]) => {
     switch (status) {
@@ -89,13 +126,16 @@ export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
             layout === "2x2" ? "grid-cols-2" : "grid-cols-3"
           )}
         >
-          {displayCameras.map((camera) => (
+          {displayCameras.map((camera) => {
+            const activeAlert = getCameraActiveAlert(camera.id);
+            const hasActiveAlert = Boolean(activeAlert);
+            return (
             <div
               key={camera.id}
               className={cn(
                 "relative group rounded-lg overflow-hidden bg-secondary aspect-video cursor-pointer transition-all",
                 selectedCamera === camera.id && "ring-2 ring-primary",
-                camera.hasActiveAlert && "ring-2 ring-destructive animate-pulse-alert"
+                hasActiveAlert && "ring-2 ring-destructive animate-pulse-alert"
               )}
               onClick={() => {
                 setSelectedCamera(camera.id);
@@ -105,7 +145,9 @@ export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
               {/* Simulated camera feed */}
               <div className="absolute inset-0 bg-gradient-to-br from-secondary to-muted">
                 {camera.streamUrl && camera.status === "online" ? (
-                  <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
+                  <>
+                    <img src={camera.streamUrl} alt={camera.name} className="absolute inset-0 w-full h-full object-cover" />
+                  </>
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-muted-foreground/50 text-xs font-mono">
@@ -152,12 +194,23 @@ export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
                     {camera.name}
                   </span>
                 </div>
-                {camera.hasActiveAlert && (
-                  <Badge variant="destructive" className="h-5 text-xs animate-pulse">
-                    <AlertTriangle className="w-3 h-3 mr-1" />
-                    ALERT
-                  </Badge>
-                )}
+                {(() => {
+                  // Live confidence directly from backend — same value OpenCV draws
+                  const liveDet = liveConfidence["camera-1-desk"];
+                  const liveConf = camera.id === "CAM-001" && liveDet ? liveDet.confidence : null;
+                  if (liveConf === null && !hasActiveAlert) return null;
+                  return (
+                    <div className="flex items-center gap-1">
+                      <Badge variant="destructive" className="h-5 text-xs animate-pulse">
+                        <AlertTriangle className="w-3 h-3 mr-1" />
+                        ALERT
+                      </Badge>
+                      <Badge variant="secondary" className="h-5 text-xs font-mono">
+                        {liveConf !== null ? `${liveConf.toFixed(1)}%` : `${activeAlert?.confidence.toFixed(1)}%`}
+                      </Badge>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Camera ID */}
@@ -167,7 +220,8 @@ export function CameraGrid({ cameras, onCameraSelect }: CameraGridProps) {
                 </span>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </CardContent>
     </Card>

@@ -103,6 +103,10 @@ export function AlertPanel({ alerts, onAlertAction }: AlertPanelProps) {
     const styles = getSeverityStyles(alert.severity);
     const Icon = alertTypeIcons[alert.type];
 
+    // Extract video URL from description and clean it
+    const videoMatch = alert.description.match(/Video:\s*(http\S+)/);
+    const cleanDescription = alert.description.replace(/\s*Video:\s*http\S+/, "");
+
     return (
       <div
         className={cn(
@@ -127,8 +131,16 @@ export function AlertPanel({ alerts, onAlertAction }: AlertPanelProps) {
               {alert.status !== "active" && getStatusBadge(alert.status)}
             </div>
             <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-              {alert.description}
+              {cleanDescription}
             </p>
+            {videoMatch && (
+              <video
+                src={videoMatch[1]}
+                controls
+                className="mt-2 rounded-lg w-full border border-border"
+                style={{ maxHeight: "180px" }}
+              />
+            )}
             <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Camera className="w-3 h-3" />
@@ -145,7 +157,7 @@ export function AlertPanel({ alerts, onAlertAction }: AlertPanelProps) {
             </div>
             <div className="mt-2">
               <span className="text-xs text-muted-foreground">
-                AI Confidence: <span className="font-mono text-foreground">{alert.confidence}%</span>
+                AI Confidence: <span className="font-mono text-foreground">{alert.confidence.toFixed(1)}%</span>
               </span>
             </div>
 

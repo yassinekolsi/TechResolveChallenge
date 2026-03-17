@@ -1,5 +1,5 @@
 export type AlertSeverity = "critical" | "warning" | "info";
-export type AlertStatus = "active" | "confirmed" | "dismissed" | "escalated";
+export type AlertStatus = "active" | "confirmed" | "dismissed" | "escalated" | "resolved";
 export type AlertType = 
   | "fall_detected" 
   | "altercation" 
@@ -52,7 +52,7 @@ export interface IncidentStats {
 }
 
 export const mockCameras: Camera[] = [
-  { id: "CAM-001", name: "Main Entrance", location: "Building A - Ground Floor", zone: "Entrances", status: "online", streamUrl: "http://localhost:5000/video_feed", hasActiveAlert: true, lastAlert: new Date() },
+  { id: "CAM-001", name: "Main Entrance", location: "Building A - Ground Floor", zone: "Entrances", status: "online", streamUrl: "http://localhost:5001/processed_feed", hasActiveAlert: true, lastAlert: new Date() },
   { id: "CAM-002", name: "Library Hall", location: "Library - 1st Floor", zone: "Academic", status: "online", streamUrl: "/streams/cam-002", hasActiveAlert: false },
   { id: "CAM-003", name: "Cafeteria", location: "Student Center", zone: "Common Areas", status: "online", streamUrl: "/streams/cam-003", hasActiveAlert: true, lastAlert: new Date(Date.now() - 300000) },
   { id: "CAM-004", name: "Parking Lot A", location: "North Campus", zone: "Parking", status: "online", streamUrl: "/streams/cam-004", hasActiveAlert: false },
@@ -66,80 +66,8 @@ export const mockCameras: Camera[] = [
   { id: "CAM-012", name: "Medical Center", location: "Health Services", zone: "Services", status: "online", streamUrl: "/streams/cam-012", hasActiveAlert: false },
 ];
 
-export const mockAlerts: Alert[] = [
-  {
-    id: "ALT-001",
-    type: "fall_detected",
-    severity: "critical",
-    status: "active",
-    cameraId: "CAM-001",
-    cameraName: "Main Entrance",
-    location: "Building A - Ground Floor",
-    timestamp: new Date(),
-    description: "Person detected lying motionless on ground for >30 seconds",
-    confidence: 94,
-  },
-  {
-    id: "ALT-002",
-    type: "altercation",
-    severity: "critical",
-    status: "active",
-    cameraId: "CAM-003",
-    cameraName: "Cafeteria",
-    location: "Student Center",
-    timestamp: new Date(Date.now() - 300000),
-    description: "Aggressive movement patterns detected between multiple individuals",
-    confidence: 87,
-  },
-  {
-    id: "ALT-003",
-    type: "waste_dumping",
-    severity: "warning",
-    status: "active",
-    cameraId: "CAM-009",
-    cameraName: "Garden Area",
-    location: "Central Campus",
-    timestamp: new Date(Date.now() - 600000),
-    description: "Unauthorized waste disposal detected in green zone",
-    confidence: 78,
-  },
-  {
-    id: "ALT-004",
-    type: "suspicious_behavior",
-    severity: "info",
-    status: "active",
-    cameraId: "CAM-004",
-    cameraName: "Parking Lot A",
-    location: "North Campus",
-    timestamp: new Date(Date.now() - 900000),
-    description: "Individual loitering near vehicle for extended period",
-    confidence: 65,
-  },
-  {
-    id: "ALT-005",
-    type: "fire",
-    severity: "critical",
-    status: "confirmed",
-    cameraId: "CAM-005",
-    cameraName: "Science Lab",
-    location: "Building C - 2nd Floor",
-    timestamp: new Date(Date.now() - 3600000),
-    description: "Smoke detected in laboratory area",
-    confidence: 96,
-  },
-  {
-    id: "ALT-006",
-    type: "crowd_gathering",
-    severity: "warning",
-    status: "dismissed",
-    cameraId: "CAM-006",
-    cameraName: "Sports Field",
-    location: "Athletic Complex",
-    timestamp: new Date(Date.now() - 7200000),
-    description: "Large crowd gathering detected - scheduled event confirmed",
-    confidence: 89,
-  },
-];
+// No more mock alerts — all data comes from real detections via /api/incidents
+export const mockAlerts: Alert[] = [];
 
 export const mockZones: Zone[] = [
   { id: "ZONE-001", name: "Main Entrances", riskLevel: "medium", cameraCount: 4, incidentCount24h: 3 },

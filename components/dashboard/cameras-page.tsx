@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +29,7 @@ import {
   Settings,
   Download,
 } from "lucide-react";
-import { mockCameras, mockAlerts, Camera as CameraType, Alert } from "@/lib/mock-data";
+import { mockCameras, Camera as CameraType, Alert, type AlertType } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Slider } from "@/components/ui/slider";
@@ -40,6 +40,17 @@ interface CamerasPageProps {
 
 type GridLayout = "1x1" | "2x2" | "3x3";
 
+function parseConfidence(description: string): number {
+  const match = description.match(/(\d+(?:\.\d+)?)%\s*confidence/i);
+  return match ? Number.parseFloat(match[1]) : 0;
+}
+
+function mapIncidentType(type: string): AlertType {
+  const normalized = type.toUpperCase();
+  if (normalized === "ENVIRONMENTAL") return "fire";
+  return "unauthorized_access";
+}
+
 export function CamerasPage({ onAlertClick }: CamerasPageProps) {
   const [gridLayout, setGridLayout] = useState<GridLayout>("2x2");
   const [selectedCamera, setSelectedCamera] = useState<CameraType | null>(null);
@@ -49,6 +60,35 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const [showAIOverlay, setShowAIOverlay] = useState(true);
+  const [liveAlerts, setLiveAlerts] = useState<Alert[]>([]);
+
+  // Fetch real alerts from database
+  useEffect(() => {
+    const fetchAlerts = async () => {
+      try {
+        const res = await fetch("/api/incidents", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const mapped: Alert[] = (data as Array<Record<string, unknown>>).map((inc: Record<string, unknown>) => ({
+          id: inc.id as string,
+          type: mapIncidentType(inc.type as string),
+          severity: (inc.severity as string)?.toLowerCase() === "warning" ? "warning" as const : "critical" as const,
+          status: inc.status === "UNACKNOWLEDGED" ? "active" as const : "resolved" as const,
+          timestamp: new Date(inc.created_at as string),
+          location: (inc.device_label as string) ?? (inc.device_id as string),
+          cameraId: inc.device_id as string,
+          cameraName: (inc.device_label as string) ?? (inc.device_id as string),
+          description: inc.description as string,
+          confidence: parseConfidence(inc.description as string),
+          imageUrl: (inc.image_url as string) || "/incidents/fallback.jpg",
+        }));
+        setLiveAlerts(mapped);
+      } catch { /* ignore */ }
+    };
+    fetchAlerts();
+    const interval = setInterval(fetchAlerts, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const filteredCameras = mockCameras.filter((camera) => {
     const matchesSearch = camera.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -78,7 +118,7 @@ export function CamerasPage({ onAlertClick }: CamerasPageProps) {
   };
 
   const getCameraAlert = (cameraId: string) => {
-    return mockAlerts.find((a) => a.cameraId === cameraId && a.status === "active");
+    return liveAlerts.find((a) => a.cameraId === cameraId && a.status === "active");
   };
 
   return (
